@@ -10,17 +10,29 @@ world news in one image". [See the bounty page](https://make.fun/bounty/news-ima
 - Account: [@xcloudss](https://make.fun/u/xcloudss)
 - Reward: $100 USDC total, 50 paid places, $20 for 1st place
 - Entries close: 1 Dec 2026, 07:00 WIB (2026-12-01T00:00:00Z)
-- Entry image: `world-news-29-nov-2026-v4.png` (1024×1024 PNG, 189,664 bytes,
-  SHA-256 `c7c6f5c1ec9c8e2642f877ac9c3f22435c1f93a192b7ff1eb736fb308f9e9d34`)
-  — v4 broadsheet (30 Nov 2026): 38 stories, 10 regions, 19 fields —
-  12 lead cards in 4 rows, key-numbers strip, pinned world map with
-  12 pins, UTC timeline, compact ALSO ON list for the other 26 stories.
-  Same proven geometry as the 28 Nov v12 (dev 96.4993%). Regions split
-  EAST ASIA / SOUTHEAST ASIA this edition — Central America has no
-  verified 29 Nov story. DATE CHECK names the excluded near-miss
-  stories (Palmeiras final, Albanese in Mexico, Honduras crash, Marsa
-  Virgo, Asadabad school blast, United Fidelity failure, Cloud One
-  hack, Lula re-elected).
+- Entry image: `world-news-29-nov-2026-v5.png` (1024×1024 PNG, 206,286 bytes,
+  SHA-256 `2e74819f65d3da25c3d7a0913795f72b97812f3cb61904faa7aa5596bd4e5ad4`)
+  — v5 broadsheet redesign (30 Nov 2026): 38 stories, 10 regions, 19 fields —
+  14 lead cards (3 big + 4 + 4 + 3) with a drawn scene band on top of each
+  card, a kicker strip, a region bar with all 10 region counts, a
+  single-line UTC strip, a pinned world map as the fourth cell of the
+  last card row (14 pins), and full-sentence ALSO ON items for the
+  other 24 stories. Same proven geometry as the 28 Nov v12 (dev
+  96.4993%). Regions split EAST ASIA / SOUTHEAST ASIA this edition —
+  Central America has no verified 29 Nov story. DATE CHECK names the
+  excluded near-miss stories (Palmeiras final, Albanese in Mexico,
+  Honduras crash, Marsa Virgo, Asadabad school blast, United Fidelity
+  failure, Cloud One hack, Lula re-elected).
+  - v5 change (mock-duel driven — v3/v4 both beat the rank-1 rival
+    0.70 but the margin stayed at 2): the layout is rebuilt in the
+    rival's geometry — 14 cards (new: Gaza, MSF demands accountability,
+    and Switzerland, referendum), 3-line summaries, a region bar, a
+    one-line UTC strip, the map as a card-row cell, sentence-form
+    ALSO ON items, and five new scene painters (parliament, knesset,
+    chart, clinic, swiss). Ukraine stays covered by the Zelensky
+    ceasefire card; the 162-drones Ukrainian count was NOT added —
+    it describes the same overnight barrage as the 1,246-drones
+    Russian claim already excluded in the DATE CHECK.
   - v4 change (mock-duel driven): a 12th lead card — the Davis Cup
     final (Italy beat Spain 2-1 in Bologna, a fourth straight title,
     CONFIRMED), with a new gold-trophy thumb and a Bologna map pin.
@@ -43,20 +55,20 @@ world news in one image". [See the bounty page](https://make.fun/bounty/news-ima
   per-story evidence is in `SOURCES.md`).
 - Generator: `tools/make_image.py` (Pillow, deterministic — two runs
   write identical bytes). Data: `tools/stories.py` + `tools/stories_v5.py`.
-- Entrypoint: `main.py` copies `world-news-29-nov-2026-v4.png` to
+- Entrypoint: `main.py` copies `world-news-29-nov-2026-v5.png` to
   `/output/entry.png` and verifies its SHA-256, size, dimensions and
   colour mode first.
 
-## Verification (v4, 30 Nov 2026)
+## Verification (v5, 30 Nov 2026)
 
 - Generator run twice writes identical bytes (SHA-256
-  `c7c6f5c1ec9c8e2642f877ac9c3f22435c1f93a192b7ff1eb736fb308f9e9d34`,
-  189,664 bytes, 1024×1024).
-- All count asserts pass: 38 stories, 10 regions, 19 fields, 12 cards,
-  26 also-on, 12 pins, 8 timeline slots; also-on list bottom 932 ≤ 934.
+  `2e74819f65d3da25c3d7a0913795f72b97812f3cb61904faa7aa5596bd4e5ad4`,
+  206,286 bytes, 1024×1024).
+- All count asserts pass: 38 stories, 10 regions, 19 fields, 14 cards,
+  24 also-on, 14 pins, 8 timeline slots; also-on list bottom 962 ≤ 964.
 - Statuses: OFFICIAL 4, REPORTED 30, CONFIRMED 4, CLAIMED 0; flagged 1
   (MSF, story #09).
-- Map pins 12/12; closest pin pair 16.9px (Madrid–Paris).
+- Map pins 14/14; closest pin pair 10.4px (Riyadh–Hormuz).
 - Legibility: masthead, giant date, key-numbers strip, card headlines,
   map and structure readable at 512px; giant date + strip + card
   headlines + structure readable at 300px.
