@@ -30,6 +30,23 @@ research log is `news-image-20261129-work/research-29nov.md`.
   Albania protests, Georgia rally, Korea vessels collide, Brazil tax
   leniency, Hong Kong warehouse fire, Algeria local elections counting.
 
+- **v5 (30 Nov 2026):** 14 lead cards (new: Gaza #9 and Switzerland
+  #3). Taipei numbers re-verified by web search 30 Nov 2026
+  (multiple outlets): KMT 11 of 22 cities/counties, DPP 10,
+  independent 1; Chiang Wan-an re-elected Taipei mayor with 53.7%
+  vs Puma Shen 45.7%; DPP flipped Taichung; nuclear-power referendum
+  passed with ~7.4M votes. MSF Gaza toll 17 verified the same way
+  (MSF statement via UN News, CNN, The Times): two watchmen killed
+  Fri 27 Nov night at the Gaza City clinic; IDF says the men were
+  Hamas operatives (carried as a position, not fact). The 29 Nov
+  angle is MSF's demand for accountability (UN News story dated
+  29 Nov 2026); the funerals were Sat 28 Nov and are NOT presented
+  as Sunday news. The 162-drones Ukrainian count was NOT added: it
+  describes the same overnight barrage as the 1,246-drones Russian
+  claim already excluded above, so presenting it as 29 Nov news
+  would be a date-discipline breach; Ukraine stays covered by the
+  Zelensky ceasefire card (#5).
+
 ## How to read the statuses
 
 - **CONFIRMED** — the named source states it as established fact.
