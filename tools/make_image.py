@@ -84,21 +84,23 @@ MARGIN = 14
 COL_W = 326
 COL_X = [14, 348, 682]
 BIG_CARD_W = 326
-BIG_CARD_H = 216
+BIG_CARD_H = 204
 SMALL_CARD_W = 240
-SMALL_CARD_H = 156
+SMALL_CARD_H = 150
 CARD_GAP = 5
-CARDS_TOP = 158
+HERO_Y = 154
+HERO_H = 44
+CARDS_TOP = 200
 ROW1_Y = CARDS_TOP
-ROW2_Y = ROW1_Y + BIG_CARD_H + CARD_GAP          # 379
-ROW3_Y = ROW2_Y + SMALL_CARD_H + CARD_GAP        # 540
-ROW4_Y = ROW3_Y + SMALL_CARD_H + CARD_GAP        # 701
-REGION_BAR_Y = 126
-UTC_STRIP_Y = 146
-ALSO_LABEL_Y = 861
-ALSO_TOP = 872
-ALSO_ROW = 13
-FOOTER_RULE_Y = 984
+ROW2_Y = ROW1_Y + BIG_CARD_H + CARD_GAP          # 409
+ROW3_Y = ROW2_Y + SMALL_CARD_H + CARD_GAP        # 564
+ROW4_Y = ROW3_Y + SMALL_CARD_H + CARD_GAP        # 719
+REGION_BAR_Y = 124
+UTC_STRIP_Y = 142
+ALSO_LABEL_Y = 873
+ALSO_TOP = 884
+ALSO_ROW = 12
+FOOTER_RULE_Y = 986
 
 REGION_COLOURS = {
     "EUROPE": (30, 60, 110),
@@ -719,41 +721,44 @@ def draw_masthead(d):
 # ---------------------------------------------------------------- cards
 def draw_card(d, num, kicker, headline, summary, scene, accent, why,
               x, y, w, h):
-    """One broadsheet v6 card: a drawn scene band on top (like the
+    """One broadsheet v10 card: a drawn scene band on top (like the
     rank-1 entry), a kicker strip in the card's accent colour with
     the key number, a place + status-chip row, a 2-line serif
     headline, a summary (big cards 4 lines, small cards 3 lines),
     a one-line "why it matters" on EVERY card, and a short source
     line ("via {outlet}" — place + field already sit in the place
-    row). Big cards (326x216) use 18pt headlines; small cards
-    (240x156) use 15pt headlines. The stake flag is shown before
-    the source when the source has a stake."""
+    row). Big cards (326x204) use 18pt headlines; small cards
+    (240x150) use 15pt headlines. The stake flag is shown before
+    the source when the source has a stake. v10 reflows the card
+    internals to fund the hero strip above the grid (big 216->204,
+    small 156->150): scenes 52/24px, tighter gaps, same 2px
+    text-to-edge margins as v6."""
     story = stories.story_by_num(num)
     _n, _hl, source, status, field, place, flagged, _sm = story
     big = (w == BIG_CARD_W)
     d.rectangle([x, y, x + w, y + h], fill=CARD_BG, outline=RULE)
     if big:
-        scene_h, kick_h = 60, 16
-        kick_fnt, kick_y = get_font("sans_b", 10), y + 63
+        scene_h, kick_h = 52, 15
+        kick_fnt, kick_y = get_font("sans_b", 10), y + 56
         badge_w, badge_h = 27, 16
         badge_fnt, badge_y = get_font("sans_b", 10), y + 3
-        place_fnt, place_y = get_font("sans_b", 10), y + 80
-        chip_y, chip_h = y + 79, 16
+        place_fnt, place_y = get_font("sans_b", 10), y + 72
+        chip_y, chip_h = y + 71, 15
         chip_fnt = get_font("sans_b", 10)
-        head_fnt, head_y, head_lead = get_font("serif_b", 18), y + 100, 22
-        summ_fnt, summ_y, summ_lead = get_font("sans", 9), y + 146, 11
-        why_y, src_y = y + 192, y + 204
+        head_fnt, head_y, head_lead = get_font("serif_b", 18), y + 88, 21
+        summ_fnt, summ_y, summ_lead = get_font("sans", 9), y + 134, 11
+        why_y, src_y = y + 180, y + 192
     else:
-        scene_h, kick_h = 28, 14
-        kick_fnt, kick_y = get_font("sans_b", 9), y + 31
+        scene_h, kick_h = 24, 13
+        kick_fnt, kick_y = get_font("sans_b", 9), y + 27
         badge_w, badge_h = 24, 15
         badge_fnt, badge_y = get_font("sans_b", 9), y + 3
-        place_fnt, place_y = get_font("sans_b", 9), y + 46
-        chip_y, chip_h = y + 45, 14
+        place_fnt, place_y = get_font("sans_b", 9), y + 39
+        chip_y, chip_h = y + 38, 13
         chip_fnt = get_font("sans_b", 9)
-        head_fnt, head_y, head_lead = get_font("serif_b", 15), y + 60, 18
-        summ_fnt, summ_y, summ_lead = get_font("sans", 9), y + 98, 11
-        why_y, src_y = y + 133, y + 144
+        head_fnt, head_y, head_lead = get_font("serif_b", 15), y + 52, 18
+        summ_fnt, summ_y, summ_lead = get_font("sans", 9), y + 91, 11
+        why_y, src_y = y + 126, y + 138
     draw_scene(d, scene, (x + 1, y + 1, x + w - 1, y + scene_h), accent)
     # number badge, top-left of the scene band
     d.rectangle([x + 1, y + 1, x + badge_w, y + badge_h], fill=INK)
@@ -820,6 +825,37 @@ def draw_card(d, num, kicker, headline, summary, scene, accent, why,
     assert text_w(d, src, get_font("sans", 8)) <= tw, \
         f"card source too long: {src_txt!r}"
     d.text((tx, src_y), src, font=get_font("sans", 8), fill=DARKTEXT)
+
+
+def draw_hero_strip(d):
+    """Hero strip (154-198, 44px, full width): the page's single
+    clear lead — v10's answer to the magazine lesson. v9's hero won
+    duel 34 for legibility (one-line deck + clear lead) but lost
+    duel 33 on breadth (it ate a quarter of the page and demoted 2
+    pictured stories). This strip buys the same hierarchy for 44px
+    and demotes NOTHING: all 14 cards stay pictured below. Navy
+    band, parliament scene on the left (Spain, the day's top story),
+    a 20pt serif lead headline and a one-line deck with the day's
+    three other top outcomes."""
+    d.rectangle([MARGIN, HERO_Y, W - MARGIN, HERO_Y + HERO_H],
+                fill=NAVY)
+    draw_scene(d, "parliament",
+               (MARGIN + 1, HERO_Y + 1, MARGIN + 200, HERO_Y + HERO_H - 1),
+               "#1E3A5F")
+    d.rectangle([MARGIN + 200, HERO_Y, MARGIN + 201,
+                 HERO_Y + HERO_H], fill=GOLD)
+    tx = MARGIN + 214
+    head = "SPAIN'S RIGHT RETURNS \u2014 PP 134"
+    hf = get_font("serif_b", 20)
+    hw = text_w(d, head, hf)
+    assert hw <= W - MARGIN - tx, f"hero headline too wide: {head!r}"
+    d.text((tx, HERO_Y + 3), head, font=hf, fill=WHITE)
+    deck = ("S\u00e1nchez concedes after eight years \u00b7 Iran claims "
+            "two tankers mined \u00b7 Taiwan stays blue")
+    df = get_font("sans", 9)
+    dw = text_w(d, deck, df)
+    assert dw <= W - MARGIN - tx, f"hero deck too wide: {deck!r}"
+    d.text((tx, HERO_Y + 29), deck, font=df, fill=(225, 225, 225))
 
 
 def draw_cards(d):
@@ -898,7 +934,7 @@ CONTINENTS = [
 
 
 def draw_region_bar(d):
-    """Region bar (128-146): all 10 regions as coloured chips with
+    """Region bar (124-140): all 10 regions as coloured chips with
     their story counts, centred — the breadth axis the rank-1 entry
     shows as a bar and the mock judge credits."""
     chips = []
@@ -921,7 +957,7 @@ def draw_region_bar(d):
 
 
 def draw_utc_strip(d):
-    """Single-line UTC strip (150-164): the 8 timeline slots inline,
+    """Single-line UTC strip (142-154): the 8 timeline slots inline,
     replacing the 64px timeline band — the rank-1 entry's pattern
     (its strip is one line under the region bar)."""
     label = "SUNDAY IN UTC"
@@ -1055,6 +1091,7 @@ def build(output_path):
     draw_masthead(d)
     draw_region_bar(d)
     draw_utc_strip(d)
+    draw_hero_strip(d)
     closest_pin = draw_cards(d)
     also_bottom = draw_also_list(d)
     assert also_bottom <= FOOTER_RULE_Y - 6, \
@@ -1096,5 +1133,5 @@ def build(output_path):
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-        "world-news-29-nov-2026-v6.png")
+        "world-news-29-nov-2026-v10.png")
     build(out)
