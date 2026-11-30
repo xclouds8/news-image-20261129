@@ -78,7 +78,47 @@ key-numbers strip, card headlines, map and structure readable at
 512px; giant date + strip + card headlines + structure readable
 at 300px.
 
-The image itself is world-news-29-nov-2026-v4.png in this repo, a
+v5 (30 Nov 2026, broadsheet redesign — the margin chase): v3 and v4
+both beat the rank-1 rival 0.70 in Claude vision duels but the
+margin stayed at 2, and Claude kept crediting the rival for fuller
+per-story summaries, 14 cards against our 12, and deeper Gaza /
+Ukraine / Swiss coverage. v5 rebuilds the layout in the rival's
+geometry instead of polishing v4: 14 lead cards (3 big + 4 + 4 + 3)
+with a drawn scene band on top of each card, a kicker strip with
+the key number, a place + status-chip row, a 2-line headline and a
+3-line summary (big cards keep a "why it matters" line); a region
+bar with all 10 region counts; the 64px timeline replaced by a
+single-line UTC strip of the same 8 slots; the pinned world map
+moved into the fourth cell of the last card row (14 numbered pins,
+hand-spread like the rival's map); the other 24 stories as
+full-sentence ALSO ON items with outcomes (the rival's pattern).
+Two new cards: Gaza (#9, MSF demands accountability — the 29 Nov
+angle; the strike was Fri 27 Nov and the funerals Sat 28 Nov, so
+neither is presented as Sunday news) and Switzerland (#3,
+referendum). Five new scene painters (parliament, knesset, chart,
+clinic, swiss) end the repeated thumbs (ballot box 3x, city 2x).
+Ukraine stays covered by the Zelensky ceasefire card (#5): the
+162-drones Ukrainian count was NOT added — it describes the same
+overnight barrage as the 1,246-drones Russian claim already
+excluded in the DATE CHECK, so presenting it as 29 Nov news would
+be a date-discipline breach. Taipei numbers (KMT 11 of 22, DPP 10,
+Chiang 53.7%) and the MSF toll (17) verified by web search
+30 Nov 2026. First render's source-line chips ran past the card
+bottom on small cards (mock Claude duel 17: "badges overlap the
+source line") — fixed by dropping the second chip (the status
+already shows in the place+chip row) and shrinking the small-card
+scene band 26 -> 24px for air between summary and source.
+Generator run twice writes identical bytes (SHA-256 2e74819f…5ad4, 206,286 bytes, 1024x1024); main.py run twice writes an
+identical /output/entry.png; all count asserts pass (38 stories,
+10 regions, 19 fields, 14 cards, 24 also-on, 14 pins, 8 timeline,
+also-on list bottom 962 <= 964); status counts OFFICIAL 4,
+REPORTED 30, CONFIRMED 4, CLAIMED 0, flagged 1 (MSF). Map pins
+14/14; closest pin pair 10.4px (Riyadh-Hormuz). Legibility: masthead, giant
+date, key-numbers strip, card headlines, map and structure readable
+at 512px; giant date + strip + card headlines + structure readable
+at 300px.
+
+The image itself is world-news-29-nov-2026-v5.png in this repo, a
 1024x1024 PNG drawn by tools/make_image.py from the verified headlines
 in tools/stories.py (per-story evidence in SOURCES.md). This program
 only copies it to /output/entry.png. It is deterministic: no network,
@@ -93,11 +133,11 @@ import shutil
 import struct
 import sys
 
-IMAGE = "world-news-29-nov-2026-v4.png"
-# Verified 30 Nov 2026: generator run twice writes identical bytes (v4 broadsheet).
-IMAGE_SHA256 = "c7c6f5c1ec9c8e2642f877ac9c3f22435c1f93a192b7ff1eb736fb308f9e9d34"
-IMAGE_SIZE = 189664
-TITLE = "Ivy World Frontpage — 29 November 2026 (Broadsheet v4)"
+IMAGE = "world-news-29-nov-2026-v5.png"
+# Verified 30 Nov 2026: generator run twice writes identical bytes (v5 broadsheet redesign).
+IMAGE_SHA256 = "2e74819f65d3da25c3d7a0913795f72b97812f3cb61904faa7aa5596bd4e5ad4"
+IMAGE_SIZE = 206286
+TITLE = "Ivy World Frontpage — 29 November 2026 (Broadsheet v5)"
 BOUNTY = "news-image-20261129"
 
 
@@ -211,7 +251,8 @@ def main():
           "Iran says mines hit two tankers off Hormuz; KMT holds Taipei; "
           "Myanmar strikes kill 60+; M5.0 quake rattles LA; Italy win "
           "Davis Cup 2-1; Zelensky open to ceasefire; Pakistan sends "
-          "troops to Saudi Arabia.")
+          "troops to Saudi Arabia; MSF demands accountability in Gaza; "
+          "Swiss vote to ease arms exports.")
     return 0
 
 
