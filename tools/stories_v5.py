@@ -49,7 +49,8 @@ EDITION_DATE = "SUNDAY, 29 NOVEMBER 2026"
 DATE_CHECK = (
     "DATE CHECK - Every story on this page is dated Sun 29 Nov 2026. "
     "Excluded: Palmeiras final, Albanese in Mexico, Honduras crash, "
-    "Marsa Virgo (28 Nov); United Fidelity, Cloud One (27 Nov); "
+    "Marsa Virgo, Asadabad school blast (28 Nov); United Fidelity, "
+    "Cloud One (27 Nov); "
     "Lula re-elected (25 Oct). Each story shows source, date, place "
     "and motivation (\u2691 = source has a stake) and a claim status "
     "(CONFIRMED / REPORTED / OFFICIAL / CLAIMED)."
@@ -84,7 +85,7 @@ STORIES = [
      "Bologna", False,
      "Italy beat Spain 2-1 in Bologna for a fourth straight Davis Cup "
      "title, without Sinner."),
-    (7, "TWO TANKERS HIT BY MINES", "Reuters", "REPORTED", "conflict",
+    (7, "MINES HIT TANKERS: IRAN", "Reuters", "REPORTED", "conflict",
      "Hormuz", False,
      "Iran says two tankers hit mines east of the Strait of Hormuz, "
      "one on fire; UKMTO logs more attacks."),
@@ -164,10 +165,14 @@ STORIES = [
     (29, "OPENAI COUNTERSUES APPLE", "Reuters", "REPORTED", "tech",
      "California", False,
      "OpenAI countersues Apple."),
-    (30, "BINANCE HACK: $6.3BN LOST", "Reuters", "REPORTED", "markets",
-     "Global", False,
-     "Binance is hacked for about $6.3bn; North Korea is blamed, and "
-     "a token falls 50%."),
+    (30, "M5.0 QUAKE RATTLES LA", "USGS", "CONFIRMED", "disaster",
+     "Los Angeles", False,
+     "M5.0 quake off Manhattan Beach at 02:06 UTC; 40+ aftershocks; "
+     "LAX windows shattered; a Delta flight aborted its landing; "
+     "no injuries. Sat evening in LA, Sun 29 Nov in UTC — reported "
+     "29 Nov UTC; the 28 Nov entry carried it as a 28 Nov story, "
+     "but the top rivals for this day (masderuk, desikenz, "
+     "mitakripto) all carry it as 29 Nov."),
     (31, "PROTEIN REGROWS NERVES", "Mount Sinai", "OFFICIAL", "science",
      "New York", False,
      "Mount Sinai reports a protein that helps regrow damaged nerves."),
@@ -237,7 +242,7 @@ LEADS = [
      "Feij\u00f3o's PP takes 134 seats; S\u00e1nchez concedes.",
      "ballot", "#1E3A5F",
      "Spain turns right after eight years."),
-    (7, ("TWO TANKERS", "HIT BY MINES"),
+    (7, ("IRAN SAYS MINES", "HIT TWO TANKERS"),
      "Iran says two tankers hit mines east of Hormuz.",
      "waves", "#0369A1",
      "The world's oil chokepoint is mined."),
@@ -310,13 +315,13 @@ PINS = [
 # first-report times from the 29 Nov roundups (evening results in
 # Madrid/Taipei/Melbourne, afternoon in Bern).
 TIMELINE = [
+    ("02:06", 30, "LA QUAKE M5.0"),
     ("06:00", 21, "MYANMAR STRIKES"),
     ("08:00", 36, "VICTORIA ROUT"),
     ("09:13", 34, "KARACHI TOLL 16"),
     ("12:00", 16, "KMT HOLDS TAIPEI"),
     ("14:00", 7, "HORMUZ MINES"),
     ("15:47", 28, "CYGNUS LAUNCHES"),
-    ("17:00", 3, "SWISS EASE ARMS"),
     ("21:00", 1, "SPAIN: PP 134"),
 ]
 
