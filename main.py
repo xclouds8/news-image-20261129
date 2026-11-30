@@ -2,12 +2,12 @@
 """Entrypoint for make.fun bounty news-image-20261129.
 
 Ivy World Frontpage — Sunday 29 November 2026: a broadsheet front page
-summing up the day in 38 numbered, source-attributed stories across
-10 regions and 19 fields, with a UTC timeline on a true 00-24 scale,
-12 large lead cards (each with a drawn scene thumb, 2-line headline,
+summing up the day in 46 numbered, source-attributed stories across
+10 regions and 21 fields, with a UTC timeline on a true 00-24 scale,
+14 large lead cards (each with a drawn scene thumb, 2-line headline,
 summary, "why it matters" and source line + status chip), a pinned
-world map whose 12 numbered pins are exactly the 12 card numbers, and
-a compact ALSO ON list for the other 26 stories. Every story carries
+world map whose 14 numbered pins are exactly the 14 card numbers, and
+a compact ALSO ON list for the other 32 stories. Every story carries
 a named source, a place, a date and a claim status (CONFIRMED /
 REPORTED / OFFICIAL / CLAIMED), shown as "Source · Place · 29 Nov ·
 FIELD · provenance" — "1st-hand" for a named source, "via {outlet}"
@@ -149,30 +149,35 @@ key-numbers strip, card headlines, map and structure readable at
 512px; giant date + strip + card headlines + structure readable
 at 300px.
 
-v10 (30 Nov 2026, breadth + hierarchy at once — the last format
-idea): v7 (2 heroes + 10 cards) lost to v6 0.30 because cutting
-pictured cards cost breadth; v8 (bigger big-card scenes, 14 cards)
-tied v6 0.50 — scene size does not move the game; v9 (magazine:
-1 hero + 11 cards = 12 pictured) tied v6 0.50 and dropped vs the
-rival to 0.75 — the hero ate a quarter of the page. v10 keeps ALL
-14 pictured stories AND adds a hero: a 44px navy hero strip under
-the UTC strip (parliament scene + 20pt lead headline "SPAIN'S
-RIGHT RETURNS — PP 134" + one-line deck with the day's three other
-top outcomes), funded by reflowing the cards (big 216 -> 204,
-small 156 -> 150) and the ALSO ON rows (13 -> 12px). No story,
-headline, summary or why-line changes — same verified facts as v6.
-Generator run twice writes identical bytes (SHA-256 0d1c4b96…41fac,
-216,043 bytes, 1024x1024); main.py run twice writes an identical
-/output/entry.png; all count asserts pass (38 stories, 10 regions,
-19 fields, 14 cards, 24 also-on, 14 pins, 8 timeline, also-on list
-bottom 980 <= 980); status counts OFFICIAL 4, REPORTED 29,
-CONFIRMED 4, CLAIMED 1, flagged 1 (MSF). Map pins 14/14 (35-43 red
-px each); closest pin pair 10.9px (Paris-Bern). Legibility:
-masthead, giant date, hero strip headline, key-numbers strip, card
-headlines, map and structure readable at 512px; giant date + hero
-strip headline + card headlines + structure readable at 300px.
+v12 (30 Nov 2026, ABSOLUTE LAST push — user order 16:39 WIB "Mau coba
+push sekali lagi?"): the ONE combination never tried cleanly — v6's
+EXACT card geometry (cards 216/156px, scenes 60/28px, CARDS_TOP 158,
+the 12-0-0 dev winner) + v11's content gains (46 stories, 21 fields,
+THREE tankers on card #7, rial strip, the 8 verified new stories).
+No hero strip, no card reflow — the card grid is byte-identical to v6
+(verified: v6.png reproduces SHA b17b3bef…a4662 from this code with
+the v6 stories file). The 8 extra ALSO items are funded by ALSO rows
+13 -> 10px and the footer rule 984 -> 988 only (ALSO 3 cols x 11
+rows, bottom 982 <= 982). The 8 new stories (#39 Pakistan's first
+astronaut, #40 Tirana protests, #41 Korea ship collision, #42 Russell
+on pole, #43 rial crosses 3 million, #44 Hong Kong warehouse fire,
+#45 Crete migrants, #46 MotoGP Valencia finale) were all verified by
+direct web search 30 Nov 2026 (BUILD-REPORT.md v11 section); the v1
+research file was wrong on 7 items (Binance hack 29 Oct, Mike Love
+28 Nov, Georgia rally 28 Nov, Libya flotilla turn 22 Nov, measles
+report 27 Nov, Vienna rally 28 Nov, PJ Gallagher 27 Nov) — all
+excluded, documented in SOURCES.md. Generator run twice writes
+identical bytes (SHA-256 24bb418d…505ba0, 206,528 bytes, 1024x1024); main.py run twice writes
+an identical /output/entry.png; all count asserts pass (46 stories,
+10 regions, 21 fields, 14 cards, 32 also-on, 14 pins, 8 timeline,
+also-on list bottom 982 <= 982); status counts OFFICIAL 4, REPORTED
+33, CONFIRMED 8, CLAIMED 1, flagged 1 (MSF). Map pins 14/14
+(pixel-verified); closest pin pair 11.0px (Paris-Bern). Legibility:
+masthead, giant date, key-numbers strip, card headlines, map and
+structure readable at 512px; giant date + strip + card headlines +
+structure readable at 300px.
 
-The image itself is world-news-29-nov-2026-v10.png in this repo, a
+The image itself is world-news-29-nov-2026-v12.png in this repo, a
 1024x1024 PNG drawn by tools/make_image.py from the verified headlines
 in tools/stories.py (per-story evidence in SOURCES.md). This program
 only copies it to /output/entry.png. It is deterministic: no network,
@@ -187,11 +192,11 @@ import shutil
 import struct
 import sys
 
-IMAGE = "world-news-29-nov-2026-v10.png"
-# Verified 30 Nov 2026: generator run twice writes identical bytes (v10 broadsheet).
-IMAGE_SHA256 = "0d1c4b9658eac7908f997df2a015c375520d70136db465383f15b904b5041fac"
-IMAGE_SIZE = 216043
-TITLE = "Ivy World Frontpage — 29 November 2026 (Broadsheet v10)"
+IMAGE = "world-news-29-nov-2026-v12.png"
+# Verified 30 Nov 2026: generator run twice writes identical bytes (v12 broadsheet).
+IMAGE_SHA256 = "24bb418d6c19f42fa5dff001b4648739bde121bdaa6044d9f6b7d7a926505ba0"
+IMAGE_SIZE = 206528
+TITLE = "Ivy World Frontpage — 29 November 2026 (Broadsheet v12)"
 BOUNTY = "news-image-20261129"
 
 
@@ -301,8 +306,8 @@ def main():
     print(TITLE)
     print(f"Bounty: {BOUNTY}")
     print(f"Image: {IMAGE} -> {dest} ({size} bytes, valid PNG, 1024x1024)")
-    print("38 stories, 10 regions, 19 fields: Spain's PP wins 134 seats; "
-          "Iran says mines hit two tankers off Hormuz; KMT holds Taipei; "
+    print("46 stories, 10 regions, 21 fields: Spain's PP wins 134 seats; "
+          "Iran says mines hit three tankers off Hormuz; KMT holds Taipei; "
           "Myanmar strikes kill 60+; M5.0 quake rattles LA; Italy win "
           "Davis Cup 2-1; Zelensky open to ceasefire; Pakistan sends "
           "troops to Saudi Arabia; MSF demands accountability in Gaza; "
