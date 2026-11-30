@@ -10,19 +10,33 @@ world news in one image". [See the bounty page](https://make.fun/bounty/news-ima
 - Account: [@xcloudss](https://make.fun/u/xcloudss)
 - Reward: $100 USDC total, 50 paid places, $20 for 1st place
 - Entries close: 1 Dec 2026, 07:00 WIB (2026-12-01T00:00:00Z)
-- Entry image: `world-news-29-nov-2026-v5.png` (1024×1024 PNG, 206,286 bytes,
-  SHA-256 `2e74819f65d3da25c3d7a0913795f72b97812f3cb61904faa7aa5596bd4e5ad4`)
-  — v5 broadsheet redesign (30 Nov 2026): 38 stories, 10 regions, 19 fields —
+- Entry image: `world-news-29-nov-2026-v6.png` (1024×1024 PNG, 210,498 bytes,
+  SHA-256 `b17b3beff4fab3209f7e3f80bcc8f472a92cc88a5d4b1e969eca897a76ba4662`)
+  — v6 broadsheet (30 Nov 2026): 38 stories, 10 regions, 19 fields —
   14 lead cards (3 big + 4 + 4 + 3) with a drawn scene band on top of each
-  card, a kicker strip, a region bar with all 10 region counts, a
-  single-line UTC strip, a pinned world map as the fourth cell of the
-  last card row (14 pins), and full-sentence ALSO ON items for the
+  card, a kicker strip in the card accent colour, a region bar with all 10
+  region counts, a single-line UTC strip, a pinned world map as the fourth
+  cell of the last card row (14 pins), and full-sentence ALSO ON items for the
   other 24 stories. Same proven geometry as the 28 Nov v12 (dev
   96.4993%). Regions split EAST ASIA / SOUTHEAST ASIA this edition —
   Central America has no verified 29 Nov story. DATE CHECK names the
   excluded near-miss stories (Palmeiras final, Albanese in Mexico,
   Honduras crash, Marsa Virgo, Asadabad school blast, United Fidelity
   failure, Cloud One hack, Lula re-elected).
+  - v6 change (mock-duel driven — v5 beat the rank-1 rival 0.80 but
+    Claude still credited the rival for fuller summaries, a tidy CLAIM
+    label and slightly larger scenes): big-card summaries lengthen to
+    4 lines (Spain: Vox may enter government, a first since 1975;
+    Hormuz: Iran also claims a US recon drone downed; Taipei: nuclear
+    referendum passed by ~7.4m votes); story #7 (Hormuz) is relabelled
+    CLAIMED — it is Iran's assertion, no independent confirmation —
+    with kicker "TWO TANKERS — CLAIM"; scene bands grow (big 54→60px,
+    small 24→28px); every small card gains a "why it matters" line;
+    kicker strips take the card accent colour; source lines shorten to
+    "via {outlet}". Cards grow (big 204→216px, small 140→156px),
+    funded by a slimmer stats strip, region bar, UTC strip, ALSO ON
+    rows and dropping the footer footline (its counts already sit in
+    the masthead spec line).
   - v5 change (mock-duel driven — v3/v4 both beat the rank-1 rival
     0.70 but the margin stayed at 2): the layout is rebuilt in the
     rival's geometry — 14 cards (new: Gaza, MSF demands accountability,
@@ -55,9 +69,24 @@ world news in one image". [See the bounty page](https://make.fun/bounty/news-ima
   per-story evidence is in `SOURCES.md`).
 - Generator: `tools/make_image.py` (Pillow, deterministic — two runs
   write identical bytes). Data: `tools/stories.py` + `tools/stories_v5.py`.
-- Entrypoint: `main.py` copies `world-news-29-nov-2026-v5.png` to
+- Entrypoint: `main.py` copies `world-news-29-nov-2026-v6.png` to
   `/output/entry.png` and verifies its SHA-256, size, dimensions and
   colour mode first.
+
+## Verification (v6, 30 Nov 2026)
+
+- Generator run twice writes identical bytes (SHA-256
+  `b17b3beff4fab3209f7e3f80bcc8f472a92cc88a5d4b1e969eca897a76ba4662`,
+  210,498 bytes, 1024×1024).
+- All count asserts pass: 38 stories, 10 regions, 19 fields, 14 cards,
+  24 also-on, 14 pins, 8 timeline slots; also-on list bottom 976 ≤ 978.
+- Statuses: OFFICIAL 4, REPORTED 29, CONFIRMED 4, CLAIMED 1; flagged 1
+  (MSF, story #09).
+- Map pins 14/14 verified by pixel sampling (26–39 red px each);
+  closest pin pair 11.0px (Paris–Bern).
+- Legibility: masthead, giant date, key-numbers strip, card headlines,
+  map and structure readable at 512px; giant date + strip + card
+  headlines + structure readable at 300px.
 
 ## Verification (v5, 30 Nov 2026)
 
