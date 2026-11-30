@@ -222,28 +222,12 @@ REGION_STORIES = {
     "OCEANIA": [36, 37, 38],
 }
 
-# Field -> story numbers (alphabetical fields, as shown in the strip).
-FIELD_STORIES = {
-    "climate": [24],
-    "conflict": [7, 9, 12, 27, 32, 33],
-    "courts": [10],
-    "defence": [11],
-    "diplomacy": [5, 35],
-    "disaster": [20, 34],
-    "economy": [2, 18, 25],
-    "elections": [1, 4, 13, 16, 19, 36],
-    "energy": [23, 26],
-    "health": [14],
-    "markets": [15, 30],
-    "politics": [8],
-    "science": [31],
-    "society": [3, 17, 37],
-    "space": [28],
-    "sport": [6, 38],
-    "tech": [29],
-    "war": [21],
-    "weather": [22],
-}
+# Field -> story numbers, derived from STORIES so each story's field is
+# stated exactly once (alphabetical fields, as shown in the strip).
+FIELD_STORIES = {}
+for _story in STORIES:
+    FIELD_STORIES.setdefault(_story[4], []).append(_story[0])
+FIELD_STORIES = dict(sorted(FIELD_STORIES.items()))
 
 # ---------------------------------------------------------------- leads
 # Fields: story number, headline lines (2), deck (one line), scene key,
@@ -348,23 +332,26 @@ def story_by_num(num):
 
 def check():
     """Assert the data counts the front page depends on."""
-    assert len(STORIES) == 38, len(STORIES)
+    counts = [
+        ("stories", len(STORIES), 38),
+        ("regions", len(REGION_STORIES), 10),
+        ("region stories", sum(len(v) for v in REGION_STORIES.values()), 38),
+        ("fields", len(FIELD_STORIES), 19),
+        ("field stories", sum(len(v) for v in FIELD_STORIES.values()), 38),
+        ("leads", len(LEADS), 3),
+        ("scenes", len(SCENES), 13),
+        ("pins", len(PINS), 13),
+        ("timeline", len(TIMELINE), 8),
+    ]
+    for name, got, want in counts:
+        assert got == want, (name, got, want)
     assert [s[0] for s in STORIES] == list(range(1, 39))
-    regions = set(REGION_STORIES)
-    assert len(regions) == 10, len(regions)
-    assert sum(len(v) for v in REGION_STORIES.values()) == 38
     assert all(3 <= len(v) <= 6 for v in REGION_STORIES.values()), \
         {r: len(v) for r, v in REGION_STORIES.items()}
-    assert len(FIELD_STORIES) == 19, len(FIELD_STORIES)
-    assert sum(len(v) for v in FIELD_STORIES.values()) == 38
-    assert len(LEADS) == 3
     for num, _lines, _deck, _scene, _acc, _why in LEADS:
         assert why_word_count(num) < 8, (num, LEAD_WHY[num])
-    assert len(SCENES) == 13
-    assert len(PINS) == 13
     assert sorted(n for n, _s, _a, _c in SCENES) == sorted(
         n for n, _t, _d in PINS)
-    assert len(TIMELINE) == 8
     # Every story's field and region appear exactly once.
     seen_fields = [s[4] for s in STORIES]
     assert sorted(seen_fields) == sorted(
