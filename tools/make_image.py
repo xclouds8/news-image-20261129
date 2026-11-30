@@ -201,62 +201,47 @@ def paint_missile(d, x0, y0, w, h):
     """A cruise missile in flight (Houthi claim on Riyadh)."""
     for sx, sy in ((0.12, 0.18), (0.30, 0.10), (0.55, 0.22),
                    (0.85, 0.12), (0.95, 0.30)):
-        d.ellipse([_fx(x0, w, sx) - 1, _fy(y0, h, sy) - 1,
-                   _fx(x0, w, sx) + 1, _fy(y0, h, sy) + 1], fill=WHITE)
+        ell(d, x0, y0, w, h, sx, sy, 1, WHITE)
     # flame
-    d.polygon([(_fx(x0, w, 0.10), _fy(y0, h, 0.46)),
-               (_fx(x0, w, 0.02), _fy(y0, h, 0.50)),
-               (_fx(x0, w, 0.10), _fy(y0, h, 0.54))], fill=(255, 140, 40))
-    d.polygon([(_fx(x0, w, 0.10), _fy(y0, h, 0.47)),
-               (_fx(x0, w, 0.05), _fy(y0, h, 0.50)),
-               (_fx(x0, w, 0.10), _fy(y0, h, 0.53))], fill=GOLD)
+    poly(d, x0, y0, w, h, [(0.10, 0.46), (0.02, 0.50), (0.10, 0.54)],
+         (255, 140, 40))
+    poly(d, x0, y0, w, h, [(0.10, 0.47), (0.05, 0.50), (0.10, 0.53)],
+         GOLD)
     # tail fins
-    d.polygon([(_fx(x0, w, 0.14), _fy(y0, h, 0.42)),
-               (_fx(x0, w, 0.06), _fy(y0, h, 0.28)),
-               (_fx(x0, w, 0.18), _fy(y0, h, 0.42))], fill=(120, 120, 120))
-    d.polygon([(_fx(x0, w, 0.14), _fy(y0, h, 0.58)),
-               (_fx(x0, w, 0.06), _fy(y0, h, 0.72)),
-               (_fx(x0, w, 0.18), _fy(y0, h, 0.58))], fill=(120, 120, 120))
+    poly(d, x0, y0, w, h, [(0.14, 0.42), (0.06, 0.28), (0.18, 0.42)],
+         (120, 120, 120))
+    poly(d, x0, y0, w, h, [(0.14, 0.58), (0.06, 0.72), (0.18, 0.58)],
+         (120, 120, 120))
     # body
-    d.rectangle([_fx(x0, w, 0.12), _fy(y0, h, 0.42),
-                 _fx(x0, w, 0.72), _fy(y0, h, 0.58)], fill=WHITE)
-    d.rectangle([_fx(x0, w, 0.12), _fy(y0, h, 0.42),
-                 _fx(x0, w, 0.20), _fy(y0, h, 0.58)], fill=(200, 200, 200))
+    rect(d, x0, y0, w, h, (0.12, 0.42, 0.72, 0.58), WHITE)
+    rect(d, x0, y0, w, h, (0.12, 0.42, 0.20, 0.58), (200, 200, 200))
     # nose cone
-    d.polygon([(_fx(x0, w, 0.72), _fy(y0, h, 0.42)),
-               (_fx(x0, w, 0.88), _fy(y0, h, 0.50)),
-               (_fx(x0, w, 0.72), _fy(y0, h, 0.58))], fill=RED)
+    poly(d, x0, y0, w, h, [(0.72, 0.42), (0.88, 0.50), (0.72, 0.58)],
+         RED)
 
 
 def paint_city(d, x0, y0, w, h):
     """A shaken skyline (LA earthquake) — sun, towers, a crack, dust."""
-    d.ellipse([_fx(x0, w, 0.82), _fy(y0, h, 0.06),
-               _fx(x0, w, 0.95), _fy(y0, h, 0.32)], fill=(250, 230, 170))
+    ellipse(d, x0, y0, w, h, (0.82, 0.06, 0.95, 0.32), (250, 230, 170))
     towers = [(0.04, 0.55, 0.16, 0.95), (0.18, 0.35, 0.30, 0.95),
               (0.32, 0.50, 0.44, 0.95), (0.46, 0.28, 0.58, 0.95),
               (0.60, 0.45, 0.72, 0.95), (0.74, 0.60, 0.86, 0.95),
               (0.88, 0.40, 0.97, 0.95)]
     for bx0, by0, bx1, by1 in towers:
-        d.rectangle([_fx(x0, w, bx0), _fy(y0, h, by0),
-                     _fx(x0, w, bx1), _fy(y0, h, by1)],
-                    fill=(30, 30, 38))
+        rect(d, x0, y0, w, h, (bx0, by0, bx1, by1), (30, 30, 38))
     # lit windows
     for wx, wy in ((0.09, 0.62), (0.13, 0.75), (0.22, 0.45), (0.26, 0.60),
                    (0.36, 0.58), (0.50, 0.38), (0.54, 0.55), (0.65, 0.52),
                    (0.78, 0.68), (0.91, 0.50)):
-        d.rectangle([_fx(x0, w, wx), _fy(y0, h, wy),
-                     _fx(x0, w, wx) + 2, _fy(y0, h, wy) + 2],
-                    fill=GOLD)
+        d.rectangle([x0 + wx * w, y0 + wy * h,
+                     x0 + wx * w + 2, y0 + wy * h + 2], fill=GOLD)
     # earthquake crack down the tallest tower
     crack = [(0.50, 0.28), (0.53, 0.42), (0.49, 0.55), (0.53, 0.70),
              (0.50, 0.85)]
-    d.line([(_fx(x0, w, cx), _fy(y0, h, cy)) for cx, cy in crack],
-           fill=(220, 220, 220), width=1)
+    seg(d, x0, y0, w, h, crack, (220, 220, 220), 1)
     # dust at the base
     for dx, dy, r in ((0.42, 0.90, 4), (0.48, 0.93, 5), (0.56, 0.90, 4)):
-        d.ellipse([_fx(x0, w, dx) - r, _fy(y0, h, dy) - r,
-                   _fx(x0, w, dx) + r, _fy(y0, h, dy) + r],
-                  fill=(150, 145, 130))
+        ell(d, x0, y0, w, h, dx, dy, r, (150, 145, 130))
 
 
 def paint_ballot(d, x0, y0, w, h):
@@ -296,21 +281,15 @@ def paint_fire(d, x0, y0, w, h):
 def paint_cargo(d, x0, y0, w, h):
     """A container ship in the Gulf of Aden."""
     # sea
-    d.rectangle([x0, _fy(y0, h, 0.72), x0 + w, y0 + h], fill=(20, 60, 110))
+    rect(d, x0, y0, w, h, (0.0, 0.72, 1.0, 1.0), (20, 60, 110))
     for wy in (0.80, 0.88, 0.95):
-        d.line([(_fx(x0, w, 0.05), _fy(y0, h, wy)),
-                (_fx(x0, w, 0.30), _fy(y0, h, wy)),
-                (_fx(x0, w, 0.55), _fy(y0, h, wy)),
-                (_fx(x0, w, 0.95), _fy(y0, h, wy))],
-               fill=(180, 210, 235), width=1)
+        seg(d, x0, y0, w, h, [(0.05, wy), (0.30, wy), (0.55, wy),
+                              (0.95, wy)], (180, 210, 235), 1)
     # hull
-    d.polygon([(_fx(x0, w, 0.08), _fy(y0, h, 0.55)),
-               (_fx(x0, w, 0.88), _fy(y0, h, 0.55)),
-               (_fx(x0, w, 0.82), _fy(y0, h, 0.72)),
-               (_fx(x0, w, 0.14), _fy(y0, h, 0.72))], fill=(25, 25, 30))
-    d.polygon([(_fx(x0, w, 0.88), _fy(y0, h, 0.55)),
-               (_fx(x0, w, 0.96), _fy(y0, h, 0.62)),
-               (_fx(x0, w, 0.82), _fy(y0, h, 0.72))], fill=(25, 25, 30))
+    poly(d, x0, y0, w, h, [(0.08, 0.55), (0.88, 0.55), (0.82, 0.72),
+                            (0.14, 0.72)], (25, 25, 30))
+    poly(d, x0, y0, w, h, [(0.88, 0.55), (0.96, 0.62), (0.82, 0.72)],
+         (25, 25, 30))
     # containers
     conts = [(0.16, 0.38, 0.32, 0.55, (40, 90, 160)),
              (0.34, 0.38, 0.50, 0.55, (200, 110, 40)),
@@ -318,14 +297,10 @@ def paint_cargo(d, x0, y0, w, h):
              (0.24, 0.22, 0.40, 0.38, (180, 60, 60)),
              (0.42, 0.22, 0.58, 0.38, (220, 180, 60))]
     for cx0, cy0, cx1, cy1, col in conts:
-        d.rectangle([_fx(x0, w, cx0), _fy(y0, h, cy0),
-                     _fx(x0, w, cx1), _fy(y0, h, cy1)], fill=col,
-                    outline=WHITE, width=1)
+        rect(d, x0, y0, w, h, (cx0, cy0, cx1, cy1), col, WHITE, 1)
     # bridge
-    d.rectangle([_fx(x0, w, 0.70), _fy(y0, h, 0.28),
-                 _fx(x0, w, 0.84), _fy(y0, h, 0.55)], fill=WHITE)
-    d.rectangle([_fx(x0, w, 0.72), _fy(y0, h, 0.32),
-                 _fx(x0, w, 0.82), _fy(y0, h, 0.38)], fill=(40, 80, 140))
+    rect(d, x0, y0, w, h, (0.70, 0.28, 0.84, 0.55), WHITE)
+    rect(d, x0, y0, w, h, (0.72, 0.32, 0.82, 0.38), (40, 80, 140))
 
 
 def paint_waves(d, x0, y0, w, h):
@@ -406,31 +381,22 @@ def paint_taipei(d, x0, y0, w, h):
              (0.66, 0.82, 0.36, 0.48), (0.68, 0.80, 0.24, 0.36),
              (0.70, 0.78, 0.12, 0.24)]
     for bx0, bx1, ty0, ty1 in tiers:
-        d.polygon([(_fx(x0, w, bx0), _fy(y0, h, ty1)),
-                   (_fx(x0, w, bx0 + 0.02), _fy(y0, h, ty0)),
-                   (_fx(x0, w, bx1 - 0.02), _fy(y0, h, ty0)),
-                   (_fx(x0, w, bx1), _fy(y0, h, ty1))],
-                  fill=(150, 180, 210))
-    d.polygon([(_fx(x0, w, 0.72), _fy(y0, h, 0.12)),
-               (_fx(x0, w, 0.74), _fy(y0, h, 0.02)),
-               (_fx(x0, w, 0.76), _fy(y0, h, 0.12))],
-              fill=(150, 180, 210))
+        poly(d, x0, y0, w, h, [(bx0, ty1), (bx0 + 0.02, ty0),
+                               (bx1 - 0.02, ty0), (bx1, ty1)],
+             (150, 180, 210))
+    poly(d, x0, y0, w, h, [(0.72, 0.12), (0.74, 0.02), (0.76, 0.12)],
+         (150, 180, 210))
     # ballot paper going in, with a green check
-    d.rectangle([_fx(x0, w, 0.22), _fy(y0, h, 0.30),
-                 _fx(x0, w, 0.36), _fy(y0, h, 0.60)], fill=WHITE)
-    d.line([(_fx(x0, w, 0.25), _fy(y0, h, 0.48)),
-            (_fx(x0, w, 0.28), _fy(y0, h, 0.53)),
-            (_fx(x0, w, 0.34), _fy(y0, h, 0.40))],
-           fill=(30, 110, 60), width=2)
+    rect(d, x0, y0, w, h, (0.22, 0.30, 0.36, 0.60), WHITE)
+    seg(d, x0, y0, w, h, [(0.25, 0.48), (0.28, 0.53), (0.34, 0.40)],
+        (30, 110, 60), 2)
     # box
-    d.rectangle([_fx(x0, w, 0.06), _fy(y0, h, 0.58),
-                 _fx(x0, w, 0.52), _fy(y0, h, 0.92)],
-                fill=(245, 240, 225), outline=INK, width=1)
-    d.rectangle([_fx(x0, w, 0.20), _fy(y0, h, 0.58),
-                 _fx(x0, w, 0.38), _fy(y0, h, 0.62)], fill=INK)
+    rect(d, x0, y0, w, h, (0.06, 0.58, 0.52, 0.92), (245, 240, 225),
+         INK, 1)
+    rect(d, x0, y0, w, h, (0.20, 0.58, 0.38, 0.62), INK)
     vote = "VOTE"
     vw = text_w(d, vote, get_font("sans_b", 10))
-    d.text((_fx(x0, w, 0.29) - vw / 2, _fy(y0, h, 0.70)), vote,
+    d.text((x0 + 0.29 * w - vw / 2, y0 + 0.70 * h), vote,
            font=get_font("sans_b", 10), fill=INK)
 
 
@@ -487,39 +453,26 @@ def paint_rocket(d, x0, y0, w, h):
     """A Falcon 9 on the pad (NG-25 rolls out for the ISS)."""
     for sx, sy in ((0.10, 0.10), (0.25, 0.20), (0.85, 0.08), (0.92, 0.28),
                    (0.70, 0.12)):
-        d.ellipse([_fx(x0, w, sx) - 1, _fy(y0, h, sy) - 1,
-                   _fx(x0, w, sx) + 1, _fy(y0, h, sy) + 1], fill=WHITE)
+        ell(d, x0, y0, w, h, sx, sy, 1, WHITE)
     # launch tower
-    d.rectangle([_fx(x0, w, 0.28), _fy(y0, h, 0.20),
-                 _fx(x0, w, 0.32), _fy(y0, h, 0.85)], fill=(60, 60, 70))
-    d.line([(_fx(x0, w, 0.28), _fy(y0, h, 0.30)),
-            (_fx(x0, w, 0.42), _fy(y0, h, 0.30))], fill=(60, 60, 70),
-           width=1)
+    rect(d, x0, y0, w, h, (0.28, 0.20, 0.32, 0.85), (60, 60, 70))
+    seg(d, x0, y0, w, h, [(0.28, 0.30), (0.42, 0.30)], (60, 60, 70), 1)
     # flame + smoke
-    d.polygon([(_fx(x0, w, 0.44), _fy(y0, h, 0.78)),
-               (_fx(x0, w, 0.50), _fy(y0, h, 0.95)),
-               (_fx(x0, w, 0.56), _fy(y0, h, 0.78))], fill=(255, 140, 40))
-    d.polygon([(_fx(x0, w, 0.46), _fy(y0, h, 0.78)),
-               (_fx(x0, w, 0.50), _fy(y0, h, 0.88)),
-               (_fx(x0, w, 0.54), _fy(y0, h, 0.78))], fill=GOLD)
+    poly(d, x0, y0, w, h, [(0.44, 0.78), (0.50, 0.95), (0.56, 0.78)],
+         (255, 140, 40))
+    poly(d, x0, y0, w, h, [(0.46, 0.78), (0.50, 0.88), (0.54, 0.78)],
+         GOLD)
     for cx, cy, r in ((0.36, 0.88, 4), (0.62, 0.90, 5), (0.70, 0.86, 4)):
-        d.ellipse([_fx(x0, w, cx) - r, _fy(y0, h, cy) - r,
-                   _fx(x0, w, cx) + r, _fy(y0, h, cy) + r],
-                  fill=(180, 180, 185))
+        ell(d, x0, y0, w, h, cx, cy, r, (180, 180, 185))
     # body
-    d.rectangle([_fx(x0, w, 0.42), _fy(y0, h, 0.15),
-                 _fx(x0, w, 0.58), _fy(y0, h, 0.78)], fill=WHITE)
-    d.rectangle([_fx(x0, w, 0.42), _fy(y0, h, 0.15),
-                 _fx(x0, w, 0.58), _fy(y0, h, 0.22)], fill=(25, 25, 30))
-    d.rectangle([_fx(x0, w, 0.42), _fy(y0, h, 0.55),
-                 _fx(x0, w, 0.58), _fy(y0, h, 0.58)], fill=(200, 200, 200))
+    rect(d, x0, y0, w, h, (0.42, 0.15, 0.58, 0.78), WHITE)
+    rect(d, x0, y0, w, h, (0.42, 0.15, 0.58, 0.22), (25, 25, 30))
+    rect(d, x0, y0, w, h, (0.42, 0.55, 0.58, 0.58), (200, 200, 200))
     # fins
-    d.polygon([(_fx(x0, w, 0.42), _fy(y0, h, 0.62)),
-               (_fx(x0, w, 0.36), _fy(y0, h, 0.80)),
-               (_fx(x0, w, 0.42), _fy(y0, h, 0.78))], fill=(25, 25, 30))
-    d.polygon([(_fx(x0, w, 0.58), _fy(y0, h, 0.62)),
-               (_fx(x0, w, 0.64), _fy(y0, h, 0.80)),
-               (_fx(x0, w, 0.58), _fy(y0, h, 0.78))], fill=(25, 25, 30))
+    poly(d, x0, y0, w, h, [(0.42, 0.62), (0.36, 0.80), (0.42, 0.78)],
+         (25, 25, 30))
+    poly(d, x0, y0, w, h, [(0.58, 0.62), (0.64, 0.80), (0.58, 0.78)],
+         (25, 25, 30))
 
 
 SCENE_PAINTERS = {
