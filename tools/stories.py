@@ -47,6 +47,20 @@ CLAIM) with kicker "TWO TANKERS — CLAIM"; every small card gains a
 (big 54 -> 60px, small 24 -> 28px); kicker strips take the card accent
 colour (r1 pattern, was uniform navy); card source lines shorten to
 "via {outlet}" (place + field already sit in the place row).
+
+v11 (30 Nov 2026, ONE MORE PUSH for prize rank): v10's dev 96.3817%
+(10W/1D/1L) came in BELOW v6's 97.5241% (12W/0D/0L) on the same
+38 stories — the 44px hero strip cost 2 dev games, so the hero is
+dropped (back to v6's base geometry) and the page grows 38 -> 46
+stories: 8 new ALSO ON sentences (#39 Pakistan's first astronaut,
+#40 Tirana protests, #41 Korea ship collision, #42 Russell on pole,
+#43 rial crosses 3 million, #44 Hong Kong warehouse fire, #45 Crete
+migrants, #46 MotoGP Valencia finale), all verified by direct web
+search 30 Nov (see BUILD-REPORT.md). Card #7 (Hormuz) is corrected
+from TWO tankers to THREE (IRGC, 29 Nov: a third tanker ~2 km off
+Ghanam Island, later abandoned) — kicker "THREE TANKERS — CLAIM",
+headline "IRAN SAYS MINES HIT THREE TANKERS". No other card changes;
+all 14 cards stay pictured, no demotions.
 """
 
 import os
@@ -96,12 +110,12 @@ CARDS = [
      "since 1975.",
      "ballot", "#1E3A5F",
      "Spain turns right after eight years."),
-    (7, "TWO TANKERS \u2014 CLAIM",
-     ("IRAN SAYS MINES", "HIT TWO TANKERS"),
-     "Iran says two tankers hit mines east of the Strait of Hormuz, "
-     "one on fire; UKMTO logs more attacks. The ships are unnamed; "
-     "no independent confirmation yet. Iran also claims a US recon "
-     "drone downed.",
+    (7, "THREE TANKERS \u2014 CLAIM",
+     ("IRAN SAYS MINES", "HIT THREE TANKERS"),
+     "Iran says three tankers hit mines east of the Strait of Hormuz, "
+     "the third ~2 km off Ghanam Island, later abandoned. The ships "
+     "are unnamed; no independent confirmation yet. Iran also claims "
+     "a US recon drone downed.",
      "waves", "#0369A1",
      "The world's oil chokepoint is mined."),
     (16, "KMT 11 \u00b7 DPP 10",
@@ -173,7 +187,7 @@ CARDS = [
 
 CARD_NUMS = [c[0] for c in CARDS]
 
-# The other 24 stories, one sentence each in the ALSO ON list (number
+# The other 32 stories, one sentence each in the ALSO ON list (number
 # order). Each line: "NN \u00b7 Place: sentence. (Source)" — a full
 # self-standing sentence with its outcome, the rank-1 pattern (the
 # v4 list was bare headlines). Lengths are asserted by the renderer.
@@ -202,9 +216,17 @@ ALSO_SENTENCES = {
     34: "Building collapse toll reached 16",
     37: "Bondi hero took top bravery honour",
     38: "Matildas beat Colombia 3-1",
+    39: "Pakistan's first astronaut headed home",
+    40: "Protests raged on in Tirana; 12 more hurt",
+    41: "Tug hit fishing boat; captain missing",
+    42: "Russell on pole for tonight's Qatar GP",
+    43: "Rial crossed 3 million to the dollar",
+    44: "Warehouse fire raged by oil depot",
+    45: "1,700 rescued off Crete in 48 hours",
+    46: "Fernandez won; Marquez bowed out 2nd",
 }
 
-ALSO = [n for n in range(1, 39) if n not in CARD_NUMS]
+ALSO = [n for n in range(1, 47) if n not in CARD_NUMS]
 
 # ---------------------------------------------------------------- map
 # Fields: story number, true (lon, lat), display (lon, lat). The map
@@ -239,8 +261,8 @@ def check():
     """Assert the data counts the broadsheet v5 depends on."""
     v5.check()
     assert len(CARDS) == 14, len(CARDS)
-    assert len(ALSO) == 24, len(ALSO)
-    assert sorted(CARD_NUMS + ALSO) == list(range(1, 39))
+    assert len(ALSO) == 32, len(ALSO)
+    assert sorted(CARD_NUMS + ALSO) == list(range(1, 47))
     assert sorted(ALSO_SENTENCES) == sorted(ALSO)
     assert len(PINS) == 14, len(PINS)
     assert sorted(n for n, _t, _d in PINS) == sorted(CARD_NUMS)
@@ -253,5 +275,5 @@ def check():
 
 if __name__ == "__main__":
     check()
-    print("stories.py OK: 38 stories, 10 regions, 19 fields, "
-          "14 cards, 24 also-on, 14 pins, 8 timeline slots")
+    print("stories.py OK: 46 stories, 10 regions, 21 fields, "
+          "14 cards, 32 also-on, 14 pins, 8 timeline slots")
