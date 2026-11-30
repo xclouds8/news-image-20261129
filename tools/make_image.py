@@ -6,9 +6,9 @@ make.fun bounty news-image-20261129: "Sum up 29 November's world news
 in one image". One 1024x1024 broadsheet front page — the same 38
 verified stories as the v5 newspaper (see stories.py, which reuses the
 v5 data), but cards-first, the rival-winning pattern: a 6-number stat
-strip; 11 big lead cards (each: drawn scene thumb, 2-line headline,
+strip; 12 big lead cards (each: drawn scene thumb, 2-line headline,
 2-line summary, one-line "why it matters", source line + filled status
-chip); a pinned world map whose 11 numbered pins are exactly the 11
+chip); a pinned world map whose 12 numbered pins are exactly the 12
 card numbers; a UTC timeline on a true 00-24 scale; the other 27
 stories as a compact 3-column "ALSO ON" list (number + headline +
 source); and a DATE CHECK in a persistent teal top bar and in the
@@ -386,18 +386,16 @@ def paint_taipei(d, x0, y0, w, h):
              (150, 180, 210))
     poly(d, x0, y0, w, h, [(0.72, 0.12), (0.74, 0.02), (0.76, 0.12)],
          (150, 180, 210))
-    # ballot paper going in, with a green check
-    rect(d, x0, y0, w, h, (0.22, 0.30, 0.36, 0.60), WHITE)
-    seg(d, x0, y0, w, h, [(0.25, 0.48), (0.28, 0.53), (0.34, 0.40)],
+    # small ballot box, bottom-left — the tower dominates now (v3:
+    # the old big box read as a third ballot-box thumb, repeating
+    # the Spain and Victoria cards).
+    rect(d, x0, y0, w, h, (0.06, 0.52, 0.16, 0.72), WHITE)
+    seg(d, x0, y0, w, h, [(0.08, 0.66), (0.10, 0.69), (0.14, 0.60)],
         (30, 110, 60), 2)
     # box
-    rect(d, x0, y0, w, h, (0.06, 0.58, 0.52, 0.92), (245, 240, 225),
+    rect(d, x0, y0, w, h, (0.02, 0.70, 0.24, 0.95), (245, 240, 225),
          INK, 1)
-    rect(d, x0, y0, w, h, (0.20, 0.58, 0.38, 0.62), INK)
-    vote = "VOTE"
-    vw = text_w(d, vote, get_font("sans_b", 10))
-    d.text((x0 + 0.29 * w - vw / 2, y0 + 0.70 * h), vote,
-           font=get_font("sans_b", 10), fill=INK)
+    rect(d, x0, y0, w, h, (0.09, 0.70, 0.17, 0.74), INK)
 
 
 def paint_parade(d, x0, y0, w, h):
@@ -449,6 +447,43 @@ def paint_parade(d, x0, y0, w, h):
                      _fx(x0, w, cxx) + 2, _fy(y0, h, cyy) + 2], fill=col)
 
 
+def paint_convoy(d, x0, y0, w, h):
+    """A troop convoy on a road (v3: the old parade balloon read as
+    a smiling egg over a troop-deployment story)."""
+    # road
+    rect(d, x0, y0, w, h, (0.0, 0.78, 1.0, 0.98), (30, 30, 38))
+    seg(d, x0, y0, w, h, [(0.0, 0.88), (1.0, 0.88)], (250, 200, 60), 1)
+    # three trucks: cargo box + cab + wheels
+    for tx0 in (0.04, 0.37, 0.70):
+        rect(d, x0, y0, w, h, (tx0, 0.42, tx0 + 0.17, 0.76),
+             (245, 240, 225), INK, 1)
+        rect(d, x0, y0, w, h, (tx0 + 0.17, 0.55, tx0 + 0.25, 0.76),
+             (150, 180, 210), INK, 1)
+        for wx in (tx0 + 0.05, tx0 + 0.13, tx0 + 0.21):
+            ell(d, x0, y0, w, h, wx, 0.78, 3, INK)
+
+
+def paint_trophy(d, x0, y0, w, h):
+    """A gold trophy cup with a tennis ball (v4: the Davis Cup card
+    needed a sport thumb of its own)."""
+    # cup body: tapered bowl + rim
+    poly(d, x0, y0, w, h, [(0.28, 0.50), (0.28, 0.16), (0.72, 0.16),
+                           (0.72, 0.50)], GOLD)
+    rect(d, x0, y0, w, h, (0.26, 0.12, 0.74, 0.18), GOLD, INK, 1)
+    # handles
+    seg(d, x0, y0, w, h, [(0.28, 0.22), (0.16, 0.30), (0.28, 0.44)],
+        INK, 2)
+    seg(d, x0, y0, w, h, [(0.72, 0.22), (0.84, 0.30), (0.72, 0.44)],
+        INK, 2)
+    # stem + base
+    rect(d, x0, y0, w, h, (0.46, 0.50, 0.54, 0.72), GOLD, INK, 1)
+    rect(d, x0, y0, w, h, (0.34, 0.72, 0.66, 0.80), GOLD, INK, 1)
+    # tennis ball, bottom-right
+    ell(d, x0, y0, w, h, 0.74, 0.88, 5, (200, 230, 80))
+    seg(d, x0, y0, w, h, [(0.71, 0.84), (0.74, 0.88), (0.71, 0.92)],
+        INK, 1)
+
+
 def paint_rocket(d, x0, y0, w, h):
     """A Falcon 9 on the pad (NG-25 rolls out for the ISS)."""
     for sx, sy in ((0.10, 0.10), (0.25, 0.20), (0.85, 0.08), (0.92, 0.28),
@@ -487,6 +522,8 @@ SCENE_PAINTERS = {
     "rocket": paint_rocket,
     "taipei": paint_taipei,
     "parade": paint_parade,
+    "convoy": paint_convoy,
+    "trophy": paint_trophy,
 }
 
 
@@ -540,7 +577,7 @@ def draw_masthead(d):
              ("187", "PP+VOX+UPN SEATS"),
              ("60+", "DEAD IN MYANMAR STRIKES"),
              ("54.3%", "SWISS YES ON ARMS"),
-             ("$6.3BN", "BINANCE HACK"),
+             ("M5.0", "LA QUAKE"),
              ("16", "KARACHI TOLL")]
     box_w = (W - 2 * MARGIN - 5 * 8) // 6
     box_h = 30
@@ -619,7 +656,7 @@ def draw_card(d, num, headline, summary, scene, accent, why, x, y):
 
 
 def draw_cards(d):
-    """11 cards in 4 rows (3, 3, 3, 2); the last row is centred."""
+    """12 cards in 4 rows of 3."""
     rows = [stories.CARDS[i:i + 3] for i in range(0, len(stories.CARDS), 3)]
     for ri, row in enumerate(rows):
         row_w = len(row) * CARD_W + (len(row) - 1) * CARD_GAP
@@ -686,7 +723,7 @@ CONTINENTS = [
 
 
 def draw_map(d):
-    """Pinned world map band (626-662): sea, land, graticule, 11 pins.
+    """Pinned world map band (626-662): sea, land, graticule, 12 pins.
 
     Pins sit on a true lon/lat projection (lon -180..180 across the
     band, lat 85..-60 down it). Two pins are nudged so every pair
@@ -694,7 +731,7 @@ def draw_map(d):
     true spot. Returns the closest pin-pair distance in px.
     """
     x0, y0, x1, y1 = MARGIN, MAP_Y, W - MARGIN, MAP_Y + MAP_H
-    label = "THE WORLD \u2014 11 CARDS PINNED"
+    label = "THE WORLD \u2014 12 CARDS PINNED"
     d.text((MARGIN, MAP_LABEL_Y), label, font=get_font("sans_b", 10),
            fill=TEAL)
     # Status legend, right-aligned on the same line (v12 — the rank-1
@@ -827,7 +864,7 @@ def draw_also_list(d):
     (v8 — the v6 list was bare titles, which the mock Claude judge
     read as breadth you could not see). Filled column-wise, in number
     order. The four statuses are defined by the DATE CHECK sentence."""
-    d.text((MARGIN, ALSO_LABEL_Y), "ALSO ON THIS PAGE \u2014 27 MORE STORIES",
+    d.text((MARGIN, ALSO_LABEL_Y), "ALSO ON THIS PAGE \u2014 26 MORE STORIES",
            font=get_font("sans_b", 10), fill=TEAL)
     cols = [stories.ALSO[i:i + 9] for i in range(0, len(stories.ALSO), 9)]
     for ci, col in enumerate(cols):
@@ -872,7 +909,7 @@ def draw_footer(d):
                    get_font("sans", 10), INK, 13)
     footline = ("IVY WORLD FRONTPAGE \u00b7 29 NOV 2026 \u00b7 38 STORIES "
                 "\u00b7 10 REGIONS \u00b7 19 FIELDS \u00b7 UTC TIMELINE "
-                "\u00b7 11 LEAD CARDS \u00b7 11 MAP PINS \u00b7 27 ALSO ON")
+                "\u00b7 12 LEAD CARDS \u00b7 12 MAP PINS \u00b7 26 ALSO ON")
     assert text_w(d, footline, get_font("sans_b", 10)) <= W - 2 * MARGIN, \
         "footer line too wide"
     d.text((MARGIN, y + 2), footline, font=get_font("sans_b", 10),
@@ -906,9 +943,9 @@ def build(output_path):
     assert len(regions) == 10, regions
     assert sum(len(stories.REGION_STORIES[r]) for r in regions) == 38
     assert len(fields) == 19, fields
-    assert len(stories.CARDS) == 11
-    assert len(stories.ALSO) == 27
-    assert len(stories.PINS) == 11
+    assert len(stories.CARDS) == 12
+    assert len(stories.ALSO) == 26
+    assert len(stories.PINS) == 12
     assert {p[0] for p in stories.PINS} == \
         {c[0] for c in stories.CARDS}, "pins != cards"
     assert len(stories.TIMELINE) == 8
@@ -922,7 +959,7 @@ def build(output_path):
           f"SHA-256 {digest}")
     print(f"stories=38 regions=10 "
           f"({', '.join(f'{r}:{len(stories.REGION_STORIES[r])}' for r in regions)})")
-    print(f"fields={len(fields)} cards=11 also=27 pins=11 timeline=8 "
+    print(f"fields={len(fields)} cards=12 also=26 pins=12 timeline=8 "
           f"also_bottom={also_bottom} closest_pin={closest_pin:.1f}px")
     print(f"status: {counts}  "
           f"flagged={[s[0] for s in stories.STORIES if s[6]]}")
