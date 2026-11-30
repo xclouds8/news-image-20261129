@@ -47,6 +47,19 @@ research log is `news-image-20261129-work/research-29nov.md`.
   would be a date-discipline breach; Ukraine stays covered by the
   Zelensky ceasefire card (#5).
 
+- **v6 (30 Nov 2026):** story #7 (Hormuz) relabelled CLAIMED — the
+  mines-hit-two-tankers story is Iran's assertion with no independent
+  confirmation, so REPORTED (relayed) understated that the event
+  itself is unconfirmed; the card kicker now reads "TWO TANKERS —
+  CLAIM" and the summary adds Iran's further claim that a US recon
+  drone was downed. Big-card summaries gain a 4th line: Spain #1
+  adds "Vox may enter government, a first since 1975" (research
+  file); Taipei #16 adds "The nuclear referendum passed by ~7.4m
+  votes" (already verified in the v5 note above). Small cards gain a
+  "why it matters" line each (Zelensky #5: "Ukraine offers a
+  front-line truce" — research file; LA quake #30: "A Delta flight
+  aborted its landing" — research file).
+
 ## How to read the statuses
 
 - **CONFIRMED** — the named source states it as established fact.
@@ -86,10 +99,12 @@ research log is `news-image-20261129-work/research-29nov.md`.
   Verified by direct web search 30 Nov (ATP/Reuters).
 
 ### MIDDLE EAST
-- **07 TWO TANKERS HIT BY MINES** — Reuters, REPORTED, conflict,
-  Hormuz. Iran says two tankers hit mines east of the Strait of
-  Hormuz, one on fire; Iran claims a recon drone downed; UKMTO logs
-  multiple tanker attacks. Daily Summary 29 Nov.
+- **07 TWO TANKERS HIT BY MINES** — Reuters, CLAIMED (v6: was
+  REPORTED — the mines story is Iran's assertion with no independent
+  confirmation), conflict, Hormuz. Iran says two tankers hit mines
+  east of the Strait of Hormuz, one on fire; Iran claims a recon
+  drone downed; UKMTO logs multiple tanker attacks. Daily Summary
+  29 Nov.
 - **08 EISENKOT ENDS NETANYAHU TALKS** — Reuters, REPORTED, politics,
   Israel. Eisenkot ends coalition talks with Netanyahu with no deal;
   the bloc stands at 48 of 120; about a week left to form a
