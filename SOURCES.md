@@ -159,9 +159,14 @@ research log is `news-image-20261129-work/research-29nov.md`.
   30 Nov (NASA).
 - **29 OPENAI COUNTERSUES APPLE** — Reuters, REPORTED, tech,
   California. OpenAI countersues Apple. Daily Summary 29 Nov.
-- **30 BINANCE HACK: $6.3BN LOST** — Reuters, REPORTED, markets,
-  Global. Binance is hacked for about $6.3bn; North Korea is blamed;
-  a World Liberty token falls 50%. Daily Summary 29 Nov.
+- **30 M5.0 QUAKE RATTLES LA** — USGS, CONFIRMED, disaster,
+  Los Angeles. M5.0 quake off Manhattan Beach at 02:06 UTC
+  29 Nov; 40+ aftershocks; LAX windows shattered; a Delta flight
+  aborted its landing; no injuries. Sat evening in LA, Sun 29 Nov
+  in UTC — first reported 29 Nov UTC. Daily Summary 29 Nov.
+  (v3: replaces the Binance hack story; the quake was carried as a
+  28 Nov story in the 28 Nov entry, but 02:06 UTC is 29 Nov and the
+  top rivals for this day all carry it as 29 Nov.)
 - **31 PROTEIN REGROWS NERVES** — Mount Sinai, OFFICIAL, science,
   New York. Mount Sinai reports a protein that helps regrow damaged
   nerves. Daily Summary 29 Nov.
@@ -227,5 +232,10 @@ failure (closed 27 Nov); Cloud One hack (reported 27 Nov); Russia's
 1,246-drones claim (same claim as the 28 Nov entry); Honduras bus
 crash (28 Nov, in the 28 Nov entry); Albanese lands in Mexico
 (28 Nov); Cuba prisoner release (22 Nov); Mexico Women's World Cup
-berth (match 28 Nov); LA earthquake M5.0 (28 Nov); Haiti election
-delay (Oct 2026).
+berth (match 28 Nov); Haiti election
+delay (Oct 2026); Asadabad school blast, Kunar (28 Nov; 10 dead,
+110 hurt — named in the DATE CHECK from v3). (v3 note: the LA
+earthquake M5.0 was listed here as a 28 Nov exclusion in v1/v2;
+it is INCLUDED from v3 — the quake struck 02:06 UTC 29 Nov, first
+reported 29 Nov UTC, and the day's top rivals all carry it as
+29 Nov.)
