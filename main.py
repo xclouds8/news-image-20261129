@@ -118,7 +118,38 @@ date, key-numbers strip, card headlines, map and structure readable
 at 512px; giant date + strip + card headlines + structure readable
 at 300px.
 
-The image itself is world-news-29-nov-2026-v5.png in this repo, a
+v6 (30 Nov 2026, margin chase — duel-driven on v5): v5 beat the
+rank-1 rival 0.80 in Claude vision duels (margins 3,3) but Claude
+still credited the rival for fuller per-story summaries, a tidy
+CLAIM label, and slightly larger scenes. v6 answers all three:
+big-card summaries lengthen to 4 lines (Spain gains "Vox may enter
+government, a first since 1975"; Hormuz gains "Iran also claims a
+US recon drone downed"; Taipei gains "The nuclear referendum passed
+by ~7.4m votes"); story #7 (Hormuz) is relabelled CLAIMED — it is
+Iran's assertion, no independent confirmation — with kicker "TWO
+TANKERS — CLAIM", the rival's pattern; scene bands grow (big
+54 -> 60px, small 24 -> 28px); every small card gains a one-line
+"why it matters" (the rival's small cards carry one); kicker strips
+take the card accent colour (was uniform navy); source lines
+shorten to "via {outlet}" (place + field already sit in the place
+row). Cards grow (big 204 -> 216px, small 140 -> 156px); the space
+comes from the masthead stats strip (30 -> 28px), the region bar
+(18 -> 16px), the UTC strip moving up 4px, the ALSO ON rows
+(16 -> 13px), and the footer footline being dropped (its counts
+already sit in the masthead spec line). Status counts: OFFICIAL 4,
+REPORTED 29, CONFIRMED 4, CLAIMED 1, flagged 1 (MSF). Generator run
+twice writes identical bytes (SHA-256 b17b3bef…a4662, 210,498 bytes,
+1024x1024); main.py run twice writes an identical /output/entry.png;
+all count asserts pass (38 stories, 10 regions, 19 fields, 14 cards,
+24 also-on, 14 pins, 8 timeline, also-on list bottom 976 <= 978);
+status counts OFFICIAL 4, REPORTED 29, CONFIRMED 4, CLAIMED 1,
+flagged 1 (MSF). Map pins 14/14 (26-39 red px each); closest pin
+pair 11.0px (Paris-Bern). Legibility: masthead, giant date,
+key-numbers strip, card headlines, map and structure readable at
+512px; giant date + strip + card headlines + structure readable
+at 300px.
+
+The image itself is world-news-29-nov-2026-v6.png in this repo, a
 1024x1024 PNG drawn by tools/make_image.py from the verified headlines
 in tools/stories.py (per-story evidence in SOURCES.md). This program
 only copies it to /output/entry.png. It is deterministic: no network,
@@ -133,11 +164,11 @@ import shutil
 import struct
 import sys
 
-IMAGE = "world-news-29-nov-2026-v5.png"
-# Verified 30 Nov 2026: generator run twice writes identical bytes (v5 broadsheet redesign).
-IMAGE_SHA256 = "2e74819f65d3da25c3d7a0913795f72b97812f3cb61904faa7aa5596bd4e5ad4"
-IMAGE_SIZE = 206286
-TITLE = "Ivy World Frontpage — 29 November 2026 (Broadsheet v5)"
+IMAGE = "world-news-29-nov-2026-v6.png"
+# Verified 30 Nov 2026: generator run twice writes identical bytes (v6 broadsheet).
+IMAGE_SHA256 = "b17b3beff4fab3209f7e3f80bcc8f472a92cc88a5d4b1e969eca897a76ba4662"
+IMAGE_SIZE = 210498
+TITLE = "Ivy World Frontpage — 29 November 2026 (Broadsheet v6)"
 BOUNTY = "news-image-20261129"
 
 
