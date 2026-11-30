@@ -60,6 +60,31 @@ research log is `news-image-20261129-work/research-29nov.md`.
   front-line truce" — research file; LA quake #30: "A Delta flight
   aborted its landing" — research file).
 
+- **v11 (30 Nov 2026, ONE MORE PUSH):** the 44px hero strip is
+  dropped — v10's dev 96.3817% (10W/1D/1L) came in below v6's
+  97.5241% (12W/0D/0L) on the same 38 stories, so the hero cost 2
+  dev games — and the page grows 38 → 46 stories with 8 new ALSO
+  ON items, all verified by direct web search 30 Nov 2026 (see the
+  entries below). Story #07 (Hormuz) is CORRECTED from two tankers
+  to THREE: IRGC Navy said on Sunday a third tanker caught fire
+  after striking a mine ~2 km off Ghanam Island and was later
+  abandoned; two others were struck earlier Sunday (one a VLCC with
+  2M+ barrels, north of Khasab). All claims rest on IRGC alone —
+  CENTCOM says it destroyed an Iranian sea drone before it could
+  lay mines and that routes remain clear. Stats-strip box 6 becomes
+  "3M RIAL PER DOLLAR": the dollar crossed 3 million rials on the
+  open market on Sunday (Bonbast 3.0M, AlanChand 3.042M at 12:50
+  Tehran; Saturday's rate was 2.99M, approaching but not crossed).
+  The v1 research file was WRONG on 7 items, all caught by direct
+  verification and EXCLUDED (see Excluded below): Binance hack
+  (29 Oct 2026), Mike Love died 28 Nov, Georgia rally 28 Nov,
+  Libya flotilla turn 22 Nov, measles WHO report 27 Nov, Vienna
+  rally 28 Nov, PJ Gallagher died 27 Nov. Grok (vps) returned only
+  a generic summary and did not answer the 11 verification
+  questions; Gemini answered NOT VERIFIED to all 11 (knowledge
+  cutoff predates Nov 2026) — the 8 additions rest on direct web
+  verification, not on either model.
+
 ## How to read the statuses
 
 - **CONFIRMED** — the named source states it as established fact.
@@ -71,7 +96,7 @@ research log is `news-image-20261129-work/research-29nov.md`.
   in the Gaza clinic strike). Every other source is marked "no stake"
   on its row.
 
-## The 38 stories
+## The 46 stories
 
 ### EUROPE
 - **01 PP WINS 134 SEATS** — Reuters, REPORTED, elections, Madrid.
@@ -97,14 +122,45 @@ research log is `news-image-20261129-work/research-29nov.md`.
   beat Alcaraz/Granollers 6-2 7-5 in the decider. Fourth straight
   Davis Cup title, first since the US 1968-72, without Sinner.
   Verified by direct web search 30 Nov (ATP/Reuters).
+- **40 TIRANA PROTESTS RAGE ON** — Reuters, REPORTED, politics,
+  Tirana (v11). Thousands protested in Tirana on Sunday for a second
+  day, demanding PM Edi Rama resign; stones and firecrackers thrown;
+  police used tear gas, water cannon and rubber bullets; 12 more
+  injured Sunday (after 60+ on Saturday). Verified by direct web
+  search 30 Nov (Reuters, 29 Nov).
+- **45 1,700 RESCUED OFF CRETE** — Reuters, REPORTED, migration,
+  Crete (v11). Greece called the past 48 hours the "most difficult"
+  of the year for migrant arrivals: more than 1,000 rescued in over
+  a dozen operations off Crete on Saturday, ~700 reached its shores,
+  and 190 more rescued from three boats on Sunday after Frontex
+  drones spotted them; two bodies recovered off Gavdos; ~2,500
+  migrants now on the island, overwhelming reception facilities.
+  Verified by direct web search 30 Nov (Reuters, 29 Nov).
+- **46 FERNANDEZ WINS VALENCIA GP** — MotoGP, CONFIRMED, motorsport,
+  Valencia (v11). Raul Fernandez won the season-ending Valencia GP;
+  Marc Márquez finished 2nd in his FINAL MotoGP race — the retiring
+  8-time world champion, on a gold-liveried Ducati, with a lap of
+  honour; Pedro Acosta 3rd; Aprilia clinched the Constructors'
+  crown. Verified by direct web search 30 Nov (motogp.com, Autosport
+  live 29 Nov, Speedcafe).
 
 ### MIDDLE EAST
-- **07 TWO TANKERS HIT BY MINES** — Reuters, CLAIMED (v6: was
+- **07 THREE TANKERS HIT BY MINES** — Reuters, CLAIMED (v6: was
   REPORTED — the mines story is Iran's assertion with no independent
-  confirmation), conflict, Hormuz. Iran says two tankers hit mines
-  east of the Strait of Hormuz, one on fire; Iran claims a recon
-  drone downed; UKMTO logs multiple tanker attacks. Daily Summary
-  29 Nov.
+  confirmation), conflict, Hormuz. Iran says THREE tankers hit mines
+  east of the Strait of Hormuz (v11 correction: a third tanker caught
+  fire ~2 km off Ghanam Island on Sunday and was later abandoned;
+  two others were struck earlier Sunday, one a VLCC with 2M+ barrels
+  north of Khasab); Iran claims a recon drone downed; UKMTO logs
+  multiple tanker attacks. All claims rest on IRGC alone (Al Jazeera
+  citing IRNA, 29 Nov). Daily Summary 29 Nov.
+- **43 RIAL CROSSES 3 MILLION** — Reuters, CONFIRMED, economy,
+  Tehran (v11). The dollar crossed 3 million rials on the open
+  market on Sunday for the first time — Bonbast 3.0M, AlanChand
+  3.042M at 12:50 Tehran time — a record low, as US sanctions and a
+  naval blockade bite (Times of Israel / Bonbast, vozia "Updated
+  29 Nov 15:40 UTC"). Saturday's rate was 2.99M: approaching, not
+  crossed. Verified by direct web search 30 Nov.
 - **08 EISENKOT ENDS NETANYAHU TALKS** — Reuters, REPORTED, politics,
   Israel. Eisenkot ends coalition talks with Netanyahu with no deal;
   the bloc stands at 48 of 120; about a week left to form a
@@ -146,6 +202,32 @@ research log is `news-image-20261129-work/research-29nov.md`.
   Daily Summary 29 Nov.
 - **18 KOREA R&D UP 6% IN 2025** — Reuters, REPORTED, economy, Seoul.
   South Korea's R&D spending rises 6% in 2025. Daily Summary 29 Nov.
+- **39 PAKISTAN'S FIRST ASTRONAUT** — Reuters, CONFIRMED, space,
+  China (v11). Shenzhou-23 undocked on Sunday 29 Nov at 23:42
+  Beijing time (15:42 GMT) carrying Muhammad Zeeshan Ali — the FIRST
+  Pakistani in orbit and the first foreign astronaut to visit China's
+  Tiangong station — after five days aboard as a payload specialist
+  (4 joint experiments); he launched 25 Nov on Shenzhou-24 and landed
+  30 Nov 05:21 Beijing at Dongfeng with Zhang Zhiyuan and Lai
+  Ka-ying (first Hong Kong astronaut). Verified by direct web search
+  30 Nov (Reuters, CNN, SpacePolicyOnline). (The research file said
+  "2nd Pakistani in space" — WRONG; he is the first.)
+- **41 TUG SINKS FISHING BOAT** — Yonhap, REPORTED, disaster, Incheon
+  (v11). A 300-ton tugboat, Seongjin 21, collided with the 9.77-ton
+  fishing boat Minseong 2 off Daechoji Island, Incheon, at ~8:30 a.m.
+  Sunday 29 Nov; the fishing captain (alone aboard, a man in his 50s)
+  is missing; all 7 aboard the tug were rescued; PM Han Seong-sook
+  ordered a rescue; the Coast Guard sent 5 patrol vessels, 3 rescue
+  boats and a helicopter. Verified by direct web search 30 Nov
+  (Korea JoongAng Daily, Yonhap via AJP).
+- **44 WAREHOUSE FIRE BY OIL DEPOT** — CNN, REPORTED, disaster,
+  Hong Kong (v11). A major fire broke out at 5:36pm Sunday 29 Nov at
+  a tin-sheeted logistics warehouse at 18 Tsing Yi Road, metres from
+  a large oil storage tank; upgraded to a No. 3 alarm at 5:53pm and
+  surrounded at 7:09pm; 19 fire engines cooled the depot and its
+  water curtain was activated; no casualties; welding sparks
+  suspected. Verified by direct web search 30 Nov (dimsumdaily,
+  newsdesk.hk, CGTN video 29 Nov).
 
 ### SOUTHEAST ASIA
 - **19 SARAWAK SEATS UNOPPOSED** — Reuters, REPORTED, elections,
@@ -181,6 +263,15 @@ research log is `news-image-20261129-work/research-29nov.md`.
 - **27 US DENIES TANKER RETAKE** — Reuters, REPORTED, conflict,
   Hormuz. The US denies Iran recaptured two tankers east of the
   Strait of Hormuz. Daily Summary 29 Nov.
+- **42 RUSSELL ON POLE IN QATAR** — Formula 1, CONFIRMED, motorsport,
+  Lusail (v11). George Russell took pole for Sunday's Qatar GP
+  (1:21.695), ahead of team-mate Andrea Kimi Antonelli (+0.128);
+  Lando Norris third; the race runs Sunday 16:00 GMT. The pole
+  itself was set in qualifying on Saturday 28 Nov (FIA Final
+  Qualifying Classification, Document 38, 28 Nov) — the card is
+  framed on the race day, the same framing the day's top rivals use
+  ("Russell on pole for tonight's Qatar GP"). Verified by direct web
+  search 30 Nov (formula1.com, FIA).
 
 ### NORTH AMERICA
 - **28 CYGNUS XL LIFTS OFF** — NASA, OFFICIAL, space, Florida.
@@ -271,3 +362,36 @@ earthquake M5.0 was listed here as a 28 Nov exclusion in v1/v2;
 it is INCLUDED from v3 — the quake struck 02:06 UTC 29 Nov, first
 reported 29 Nov UTC, and the day's top rivals all carry it as
 29 Nov.)
+
+(v11 additions, all verified by direct web search 30 Nov 2026 —
+each was in the v1 research file as a 29 Nov story and is WRONG on
+the date): Binance hack (~$6.3bn, North Korea's Lazarus/
+TraderTraitor) happened 29 OCTOBER 2026 (20:05 UTC; TRM Labs,
+Chainalysis, FBI) — the 29 Nov angle was only follow-ups (CZ at
+Blockchain Week Bangkok 28 Nov; co-CEO He Yi 28 Nov). Mike Love
+(Beach Boys) died SATURDAY 28 Nov, age 85, cardiac arrest, Malibu
+(WSJ, USA Today, NME). Georgia rally: tens of thousands rallied in
+Tbilisi on SATURDAY 28 Nov (2nd anniversary of the EU-accession
+suspension), reported 29 Nov. Libya flotilla: the Russian convoy
+turned back near the Strait of Sicily on 22 NOV (Reuters, reported
+27 Nov) — the 29 Nov coverage reports a 22 Nov event. Measles:
+the WHO historic-low report (72,000 deaths in 2025, down 91% since
+2000) was published 27 NOV 2026 (reliefweb, asiadaily); 29 Nov
+pieces are follow-ups. Vienna rally: ~2,500 men marched outside
+parliament on SATURDAY 28 Nov against violence toward women (Al
+Jazeera, published 29 Nov 01:08 GMT). PJ Gallagher (Irish comedian)
+died FRIDAY 27 Nov, aged 51 (Wikipedia, Irish Times, USA Today).
+Canary Islands boat: ≥8 dead, FRIDAY (named as an exclusion by the
+day's #2 rival desikenz). F1 pole: qualifying was SATURDAY 28 Nov —
+the pole card (#42) is framed on the Sunday race day instead.
+
+(v12, 30 Nov 2026, ABSOLUTE LAST push — user order 16:39 WIB): v6's
+EXACT card geometry (216/156px, scenes 60/28px, CARDS_TOP 158, the
+12-0-0 dev winner) + v11's content (46 stories, 21 fields, THREE
+tankers on card #7, rial strip, the 8 verified new stories #39-46).
+No hero strip, no card reflow — the card grid is byte-identical to v6.
+The 8 extra ALSO items are funded by ALSO rows 13 -> 10px and the
+footer rule 984 -> 988 only. No new facts added in v12; all content
+was verified in v11 (see the v11 note above). ALSO block at 10px
+pitch verified visually at full res: 32 items, no overlap, no
+truncation.
