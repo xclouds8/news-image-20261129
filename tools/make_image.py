@@ -3,9 +3,9 @@
 29 November 2026.
 
 make.fun bounty news-image-20261129: "Sum up 29 November's world news
-in one image". One 1024x1024 broadsheet front page — the same 38
-verified stories as the v5 newspaper (see stories.py, which reuses the
-v5 data), rebuilt in the rank-1 rival's geometry after the mock Claude
+in one image". One 1024x1024 broadsheet front page — the same 46
+verified stories as the v11 newspaper (see stories.py, which reuses the
+v11 data), rebuilt in the rank-1 rival's geometry after the mock Claude
 judge's v4-vs-r1 duels (margins stuck at 2): 14 lead cards (3 big +
 4 + 4 + 3), each with a drawn scene band on top, a kicker strip in
 the card accent colour, a place + status chip row, a 2-line headline,
@@ -13,7 +13,7 @@ a summary (big cards 4 lines, small cards 3 lines) and a "why it
 matters" line on every card; a region bar with all 10 region counts; a single-line UTC strip (8 slots, replacing the 64px
 timeline); the pinned world map as the fourth cell of the last card
 row (14 numbered pins, hand-spread like the rival's map); the other
-24 stories as full-sentence items in the ALSO ON list (the rival's
+32 stories as full-sentence items in the ALSO ON list (the rival's
 pattern — number + place + sentence + source, no chip); and a DATE
 CHECK in a persistent teal top bar and in the footer naming the
 excluded near-miss stories (Palmeiras final, Albanese in Mexico,
@@ -23,11 +23,19 @@ hack, Lula re-elected).
 Layout: top bar 0-28, kicker + GIANT date masthead 28-76 with
 key-numbers strip 92-120, region bar 126-142, UTC strip 146-158,
 cards at y158 (row 1: 3 big cards, 216px; rows 2-4: 4 x 240px cards,
-156px, 5px gaps), ALSO ON list 861-976 (3 cols x 8 rows), footer
-rule 984 (DATE CHECK only — the v5 footline with the repeated counts
+156px, 5px gaps), ALSO ON list 861-982 (3 cols x 11 rows, 10px pitch), footer
+rule 988 (DATE CHECK only — the v5 footline with the repeated counts
 is dropped in v6). Five new scene keys (parliament, knesset, chart,
 clinic, swiss) for the Victoria parliament, the Knesset, the France
 recession chart, the Gaza clinic, and the Swiss referendum flag.
+
+v12 (30 Nov 2026, ABSOLUTE LAST push — user order 16:39 WIB): v6's
+exact card geometry (216/156px, scenes 60/28px, CARDS_TOP 158 — the
+12-0-0 dev winner) + v11's content gains (46 stories, 21 fields,
+THREE tankers on card #7, rial strip, the 8 verified new stories).
+No hero strip, no card reflow — the card grid is byte-identical to
+v6. The 8 extra ALSO items are funded by ALSO rows 13 -> 10px and
+the footer rule 984 -> 988 only.
 
 Deterministic: no network, no timestamps, no randomness — two runs
 write identical bytes.
@@ -84,23 +92,21 @@ MARGIN = 14
 COL_W = 326
 COL_X = [14, 348, 682]
 BIG_CARD_W = 326
-BIG_CARD_H = 204
+BIG_CARD_H = 216
 SMALL_CARD_W = 240
-SMALL_CARD_H = 150
+SMALL_CARD_H = 156
 CARD_GAP = 5
-HERO_Y = 154
-HERO_H = 44
-CARDS_TOP = 200
+CARDS_TOP = 158
 ROW1_Y = CARDS_TOP
-ROW2_Y = ROW1_Y + BIG_CARD_H + CARD_GAP          # 409
-ROW3_Y = ROW2_Y + SMALL_CARD_H + CARD_GAP        # 564
-ROW4_Y = ROW3_Y + SMALL_CARD_H + CARD_GAP        # 719
-REGION_BAR_Y = 124
-UTC_STRIP_Y = 142
-ALSO_LABEL_Y = 873
-ALSO_TOP = 884
-ALSO_ROW = 12
-FOOTER_RULE_Y = 986
+ROW2_Y = ROW1_Y + BIG_CARD_H + CARD_GAP          # 379
+ROW3_Y = ROW2_Y + SMALL_CARD_H + CARD_GAP        # 540
+ROW4_Y = ROW3_Y + SMALL_CARD_H + CARD_GAP        # 701
+REGION_BAR_Y = 126
+UTC_STRIP_Y = 146
+ALSO_LABEL_Y = 861
+ALSO_TOP = 872
+ALSO_ROW = 10  # v12: 11 rows x 10px = 110px, bottom 982 <= 982
+FOOTER_RULE_Y = 988  # v12: moved down 4px to fund the ALSO rows
 
 REGION_COLOURS = {
     "EUROPE": (30, 60, 110),
@@ -690,7 +696,7 @@ def draw_masthead(d):
     assert dw <= W - 2 * MARGIN, f"date too wide: {date_txt!r}"
     d.text(((W - dw) / 2, 42), date_txt, font=f_date, fill=TEAL)
     d.line([MARGIN, 76, W - MARGIN, 76], fill=INK, width=2)
-    spec = ("38 STORIES \u00b7 10 REGIONS \u00b7 19 FIELDS "
+    spec = ("46 STORIES \u00b7 10 REGIONS \u00b7 21 FIELDS "
             "\u00b7 ALL TIMES UTC")
     f_spec = get_font("sans_b", 11)
     sw = text_w(d, spec, f_spec)
@@ -700,7 +706,7 @@ def draw_masthead(d):
              ("60+", "DEAD IN MYANMAR STRIKES"),
              ("54.3%", "SWISS YES ON ARMS"),
              ("M5.0", "LA QUAKE"),
-             ("16", "KARACHI TOLL")]
+             ("3M", "RIAL PER DOLLAR")]
     box_w = (W - 2 * MARGIN - 5 * 8) // 6
     box_h = 28
     y = 92
@@ -721,44 +727,41 @@ def draw_masthead(d):
 # ---------------------------------------------------------------- cards
 def draw_card(d, num, kicker, headline, summary, scene, accent, why,
               x, y, w, h):
-    """One broadsheet v10 card: a drawn scene band on top (like the
+    """One broadsheet v6 card: a drawn scene band on top (like the
     rank-1 entry), a kicker strip in the card's accent colour with
     the key number, a place + status-chip row, a 2-line serif
     headline, a summary (big cards 4 lines, small cards 3 lines),
     a one-line "why it matters" on EVERY card, and a short source
     line ("via {outlet}" — place + field already sit in the place
-    row). Big cards (326x204) use 18pt headlines; small cards
-    (240x150) use 15pt headlines. The stake flag is shown before
-    the source when the source has a stake. v10 reflows the card
-    internals to fund the hero strip above the grid (big 216->204,
-    small 156->150): scenes 52/24px, tighter gaps, same 2px
-    text-to-edge margins as v6."""
+    row). Big cards (326x216) use 18pt headlines; small cards
+    (240x156) use 15pt headlines. The stake flag is shown before
+    the source when the source has a stake."""
     story = stories.story_by_num(num)
     _n, _hl, source, status, field, place, flagged, _sm = story
     big = (w == BIG_CARD_W)
     d.rectangle([x, y, x + w, y + h], fill=CARD_BG, outline=RULE)
     if big:
-        scene_h, kick_h = 52, 15
-        kick_fnt, kick_y = get_font("sans_b", 10), y + 56
+        scene_h, kick_h = 60, 16
+        kick_fnt, kick_y = get_font("sans_b", 10), y + 63
         badge_w, badge_h = 27, 16
         badge_fnt, badge_y = get_font("sans_b", 10), y + 3
-        place_fnt, place_y = get_font("sans_b", 10), y + 72
-        chip_y, chip_h = y + 71, 15
+        place_fnt, place_y = get_font("sans_b", 10), y + 80
+        chip_y, chip_h = y + 79, 16
         chip_fnt = get_font("sans_b", 10)
-        head_fnt, head_y, head_lead = get_font("serif_b", 18), y + 88, 21
-        summ_fnt, summ_y, summ_lead = get_font("sans", 9), y + 134, 11
-        why_y, src_y = y + 180, y + 192
+        head_fnt, head_y, head_lead = get_font("serif_b", 18), y + 100, 22
+        summ_fnt, summ_y, summ_lead = get_font("sans", 9), y + 146, 11
+        why_y, src_y = y + 192, y + 204
     else:
-        scene_h, kick_h = 24, 13
-        kick_fnt, kick_y = get_font("sans_b", 9), y + 27
+        scene_h, kick_h = 28, 14
+        kick_fnt, kick_y = get_font("sans_b", 9), y + 31
         badge_w, badge_h = 24, 15
         badge_fnt, badge_y = get_font("sans_b", 9), y + 3
-        place_fnt, place_y = get_font("sans_b", 9), y + 39
-        chip_y, chip_h = y + 38, 13
+        place_fnt, place_y = get_font("sans_b", 9), y + 46
+        chip_y, chip_h = y + 45, 14
         chip_fnt = get_font("sans_b", 9)
-        head_fnt, head_y, head_lead = get_font("serif_b", 15), y + 52, 18
-        summ_fnt, summ_y, summ_lead = get_font("sans", 9), y + 91, 11
-        why_y, src_y = y + 126, y + 138
+        head_fnt, head_y, head_lead = get_font("serif_b", 15), y + 60, 18
+        summ_fnt, summ_y, summ_lead = get_font("sans", 9), y + 98, 11
+        why_y, src_y = y + 133, y + 144
     draw_scene(d, scene, (x + 1, y + 1, x + w - 1, y + scene_h), accent)
     # number badge, top-left of the scene band
     d.rectangle([x + 1, y + 1, x + badge_w, y + badge_h], fill=INK)
@@ -825,37 +828,6 @@ def draw_card(d, num, kicker, headline, summary, scene, accent, why,
     assert text_w(d, src, get_font("sans", 8)) <= tw, \
         f"card source too long: {src_txt!r}"
     d.text((tx, src_y), src, font=get_font("sans", 8), fill=DARKTEXT)
-
-
-def draw_hero_strip(d):
-    """Hero strip (154-198, 44px, full width): the page's single
-    clear lead — v10's answer to the magazine lesson. v9's hero won
-    duel 34 for legibility (one-line deck + clear lead) but lost
-    duel 33 on breadth (it ate a quarter of the page and demoted 2
-    pictured stories). This strip buys the same hierarchy for 44px
-    and demotes NOTHING: all 14 cards stay pictured below. Navy
-    band, parliament scene on the left (Spain, the day's top story),
-    a 20pt serif lead headline and a one-line deck with the day's
-    three other top outcomes."""
-    d.rectangle([MARGIN, HERO_Y, W - MARGIN, HERO_Y + HERO_H],
-                fill=NAVY)
-    draw_scene(d, "parliament",
-               (MARGIN + 1, HERO_Y + 1, MARGIN + 200, HERO_Y + HERO_H - 1),
-               "#1E3A5F")
-    d.rectangle([MARGIN + 200, HERO_Y, MARGIN + 201,
-                 HERO_Y + HERO_H], fill=GOLD)
-    tx = MARGIN + 214
-    head = "SPAIN'S RIGHT RETURNS \u2014 PP 134"
-    hf = get_font("serif_b", 20)
-    hw = text_w(d, head, hf)
-    assert hw <= W - MARGIN - tx, f"hero headline too wide: {head!r}"
-    d.text((tx, HERO_Y + 3), head, font=hf, fill=WHITE)
-    deck = ("S\u00e1nchez concedes after eight years \u00b7 Iran claims "
-            "two tankers mined \u00b7 Taiwan stays blue")
-    df = get_font("sans", 9)
-    dw = text_w(d, deck, df)
-    assert dw <= W - MARGIN - tx, f"hero deck too wide: {deck!r}"
-    d.text((tx, HERO_Y + 29), deck, font=df, fill=(225, 225, 225))
 
 
 def draw_cards(d):
@@ -934,7 +906,7 @@ CONTINENTS = [
 
 
 def draw_region_bar(d):
-    """Region bar (124-140): all 10 regions as coloured chips with
+    """Region bar (128-146): all 10 regions as coloured chips with
     their story counts, centred — the breadth axis the rank-1 entry
     shows as a bar and the mock judge credits."""
     chips = []
@@ -957,7 +929,7 @@ def draw_region_bar(d):
 
 
 def draw_utc_strip(d):
-    """Single-line UTC strip (142-154): the 8 timeline slots inline,
+    """Single-line UTC strip (150-164): the 8 timeline slots inline,
     replacing the 64px timeline band — the rank-1 entry's pattern
     (its strip is one line under the region bar)."""
     label = "SUNDAY IN UTC"
@@ -1025,21 +997,21 @@ def draw_map_cell(d, x, y, w, h):
 # (The 64px UTC timeline band is gone in v5 — its 8 slots run as the
 # single-line UTC strip under the region bar, the rank-1 pattern.)
 def draw_also_list(d):
-    """The other 24 stories as full self-standing sentences in a
-    3-column list (8 rows each): number + place + sentence in bold
+    """The other 32 stories as full self-standing sentences in a
+    3-column list (11 rows each): number + place + sentence in bold
     9pt, source in regular 8pt — the rank-1 pattern (its list
     carries sentences with outcomes, where the v4 list was bare
     headlines). Filled column-wise, in number order. The four
     statuses are defined by the DATE CHECK and shown on the cards;
     the status legend sits right-aligned on the label line."""
-    d.text((MARGIN, ALSO_LABEL_Y), "ALSO ON THIS PAGE \u2014 24 MORE STORIES",
+    d.text((MARGIN, ALSO_LABEL_Y), "ALSO ON THIS PAGE \u2014 32 MORE STORIES",
            font=get_font("sans_b", 10), fill=TEAL)
     legend = ("STATUS: CONFIRMED = FACT \u00b7 REPORTED = RELAYED "
               "\u00b7 OFFICIAL = ANNOUNCED \u00b7 CLAIMED = ASSERTION")
     lw = text_w(d, legend, get_font("sans", 8))
     d.text((W - MARGIN - lw, ALSO_LABEL_Y + 1), legend,
            font=get_font("sans", 8), fill=DARKGREY)
-    cols = [stories.ALSO[i:i + 8] for i in range(0, len(stories.ALSO), 8)]
+    cols = [stories.ALSO[i:i + 11] for i in range(0, len(stories.ALSO), 11)]
     for ci, col in enumerate(cols):
         x = COL_X[ci]
         for ri, num in enumerate(col):
@@ -1061,7 +1033,7 @@ def draw_also_list(d):
             d.text((x, y), bold, font=get_font("sans_b", 9), fill=INK)
             d.text((x + bw, y + 1), rest, font=get_font("sans", 8),
                    fill=DARKGREY)
-    return ALSO_TOP + 8 * ALSO_ROW
+    return ALSO_TOP + 11 * ALSO_ROW
 
 
 # ---------------------------------------------------------------- footer
@@ -1091,7 +1063,6 @@ def build(output_path):
     draw_masthead(d)
     draw_region_bar(d)
     draw_utc_strip(d)
-    draw_hero_strip(d)
     closest_pin = draw_cards(d)
     also_bottom = draw_also_list(d)
     assert also_bottom <= FOOTER_RULE_Y - 6, \
@@ -1103,12 +1074,12 @@ def build(output_path):
     # ---- Count checks ----
     regions = sorted(stories.REGION_STORIES)
     fields = sorted(stories.FIELD_STORIES)
-    assert len(stories.STORIES) == 38
+    assert len(stories.STORIES) == 46
     assert len(regions) == 10, regions
-    assert sum(len(stories.REGION_STORIES[r]) for r in regions) == 38
-    assert len(fields) == 19, fields
+    assert sum(len(stories.REGION_STORIES[r]) for r in regions) == 46
+    assert len(fields) == 21, fields
     assert len(stories.CARDS) == 14
-    assert len(stories.ALSO) == 24
+    assert len(stories.ALSO) == 32
     assert len(stories.PINS) == 14
     assert {p[0] for p in stories.PINS} == \
         {c[0] for c in stories.CARDS}, "pins != cards"
@@ -1121,9 +1092,9 @@ def build(output_path):
     digest = hashlib.sha256(open(output_path, "rb").read()).hexdigest()
     print(f"OK {output_path}: {size} bytes, 1024x1024, "
           f"SHA-256 {digest}")
-    print(f"stories=38 regions=10 "
+    print(f"stories=46 regions=10 "
           f"({', '.join(f'{r}:{len(stories.REGION_STORIES[r])}' for r in regions)})")
-    print(f"fields={len(fields)} cards=14 also=24 pins=14 timeline=8 "
+    print(f"fields={len(fields)} cards=14 also=32 pins=14 timeline=8 "
           f"also_bottom={also_bottom} closest_pin={closest_pin:.1f}px")
     print(f"status: {counts}  "
           f"flagged={[s[0] for s in stories.STORIES if s[6]]}")
@@ -1133,5 +1104,5 @@ def build(output_path):
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-        "world-news-29-nov-2026-v10.png")
+        "world-news-29-nov-2026-v12.png")
     build(out)
