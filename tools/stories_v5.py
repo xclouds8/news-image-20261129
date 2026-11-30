@@ -10,7 +10,7 @@ for 29 Nov 2026 supplies the day's stories, with the big evening results
 Story numbering follows the grid order (column 1, then 2, then 3), so the
 number a reader sees in a column is the number on the map pin and in the
 scenes strip. Regions are the ten world regions used by the front page;
-fields are the 19 subject areas on the page. Claim status is one of
+fields are the 21 subject areas on the page. Claim status is one of
 CONFIRMED (the named source states it as established fact), REPORTED
 (relayed by a third party), OFFICIAL (the named source is the body that
 issued or announced it) or CLAIMED (the claimant's own assertion). The
@@ -39,6 +39,24 @@ date errors): Albania protests, Georgia rally, Sarawak unopposed
 (seats), Korea vessels collide, Brazil tax leniency, Hong Kong
 warehouse fire, Algeria local elections, Japan births is IN (East
 Asia), Korea R&D is IN (East Asia).
+
+v11 (30 Nov 2026): 46 stories, every region 3-9, all 21 fields
+(motorsport + migration new). The hero strip is dropped (v10's dev
+96.3817% vs v6's 97.5241% on the same 38 stories — the hero cost 2
+dev games) and the page grows 38 -> 46 stories: Albania protests,
+Korea vessels collide and Hong Kong warehouse fire — capacity-excluded
+in v1 — are now IN as #40, #41, #44, plus Pakistan's first astronaut
+#39, Russell on pole #42, the rial crossing 3 million #43, Crete
+migrants #45 and the MotoGP Valencia finale #46. Story #7 (Hormuz)
+is corrected from two tankers to THREE (IRGC, 29 Nov: a third tanker
+~2 km off Ghanam Island, later abandoned). Date-discipline catches
+added in v11 (all verified by direct web search 30 Nov, documented
+in BUILD-REPORT.md + SOURCES.md): Binance hack (29 Oct 2026, NOT
+29 Nov), Mike Love died 28 Nov, Georgia rally 28 Nov, Libya flotilla
+turn 22 Nov, measles WHO report 27 Nov, Vienna rally 28 Nov, PJ
+Gallagher died 27 Nov, Canary Islands boat Fri 28 Nov, F1 pole set
+28 Nov (the race itself is Sunday — the pole card is framed on the
+race day, the same framing the top rivals use).
 """
 
 EDITION_DATE = "SUNDAY, 29 NOVEMBER 2026"
@@ -87,8 +105,9 @@ STORIES = [
      "title, without Sinner."),
     (7, "MINES HIT TANKERS: IRAN", "Reuters", "REPORTED", "conflict",
      "Hormuz", False,
-     "Iran says two tankers hit mines east of the Strait of Hormuz, "
-     "one on fire; UKMTO logs more attacks."),
+     "Iran says three tankers hit mines east of the Strait of Hormuz, "
+     "the third ~2 km off Ghanam Island, later abandoned; UKMTO logs "
+     "more attacks."),
     (8, "EISENKOT ENDS NETANYAHU TALKS", "Reuters", "REPORTED", "politics",
      "Israel", False,
      "Eisenkot ends coalition talks with Netanyahu with no deal; the "
@@ -202,6 +221,40 @@ STORIES = [
      "Canberra", False,
      "The Matildas beat Colombia 3-1 in Canberra; Catley wins her "
      "150th cap."),
+    (39, "PAKISTAN'S FIRST ASTRONAUT", "Reuters", "CONFIRMED", "space",
+     "China", False,
+     "Shenzhou-23 undocks carrying Muhammad Zeeshan Ali, the first "
+     "Pakistani in orbit, after five days aboard Tiangong."),
+    (40, "TIRANA PROTESTS RAGE ON", "Reuters", "REPORTED", "politics",
+     "Tirana", False,
+     "Thousands protest in Tirana for a second day; police fire tear "
+     "gas as 12 more are hurt; PM Rama told to resign."),
+    (41, "TUG SINKS FISHING BOAT", "Yonhap", "REPORTED", "disaster",
+     "Incheon", False,
+     "A 300-ton tug hits a fishing boat off Daechoji Island; the "
+     "captain, alone aboard, is missing; seven on the tug rescued."),
+    (42, "RUSSELL ON POLE IN QATAR", "Formula 1", "CONFIRMED",
+     "motorsport", "Lusail", False,
+     "Russell takes pole for Sunday's Qatar GP, ahead of Antonelli; "
+     "Norris third; the race runs tonight."),
+    (43, "RIAL CROSSES 3 MILLION", "Reuters", "CONFIRMED", "economy",
+     "Tehran", False,
+     "The rial crosses 3 million to the dollar for the first time, a "
+     "record low, as US sanctions and a naval blockade bite."),
+    (44, "WAREHOUSE FIRE BY OIL DEPOT", "CNN", "REPORTED", "disaster",
+     "Hong Kong", False,
+     "A No. 3 alarm fire rages at a Tsing Yi warehouse by an oil "
+     "depot; crews cool the depot; no casualties."),
+    (45, "1,700 RESCUED OFF CRETE", "Reuters", "REPORTED", "migration",
+     "Crete", False,
+     "Greece calls it the hardest 48 hours of the year as 1,700 "
+     "migrants are rescued or reach Crete; 190 more pulled from "
+     "boats Sunday."),
+    (46, "FERNANDEZ WINS VALENCIA GP", "MotoGP", "CONFIRMED",
+     "motorsport", "Valencia", False,
+     "Raul Fernandez wins the Valencia GP; Marc Marquez bows out "
+     "second in his final MotoGP race; Aprilia take the "
+     "constructors' crown."),
 ]
 
 # ---------------------------------------------------------------- regions
@@ -213,15 +266,16 @@ COLUMNS = [
     ["NORTH AMERICA", "SOUTH ASIA", "OCEANIA"],
 ]
 
-# Region -> story numbers, in grid order. Every region carries 3-6.
+# Region -> story numbers, in grid order. Every region carries 3-9
+# (v11: EUROPE 9, matching the rank-1 rival desikenz's EUROPE 9).
 REGION_STORIES = {
-    "EUROPE": [1, 2, 3, 4, 5, 6],
-    "MIDDLE EAST": [7, 8, 9, 10, 11],
+    "EUROPE": [1, 2, 3, 4, 5, 6, 40, 45, 46],
+    "MIDDLE EAST": [7, 8, 9, 10, 11, 43],
     "AFRICA": [12, 13, 14, 15],
-    "EAST ASIA": [16, 17, 18],
+    "EAST ASIA": [16, 17, 18, 39, 41, 44],
     "SOUTHEAST ASIA": [19, 20, 21],
     "SOUTH AMERICA": [22, 23, 24],
-    "GULF": [25, 26, 27],
+    "GULF": [25, 26, 27, 42],
     "NORTH AMERICA": [28, 29, 30, 31],
     "SOUTH ASIA": [32, 33, 34, 35],
     "OCEANIA": [36, 37, 38],
@@ -242,8 +296,8 @@ LEADS = [
      "Feij\u00f3o's PP takes 134 seats; S\u00e1nchez concedes.",
      "ballot", "#1E3A5F",
      "Spain turns right after eight years."),
-    (7, ("IRAN SAYS MINES", "HIT TWO TANKERS"),
-     "Iran says two tankers hit mines east of Hormuz.",
+    (7, ("IRAN SAYS MINES", "HIT THREE TANKERS"),
+     "Iran says three tankers hit mines east of Hormuz.",
      "waves", "#0369A1",
      "The world's oil chokepoint is mined."),
     (16, ("KMT HOLDS", "TAIPEI"),
@@ -338,11 +392,11 @@ def story_by_num(num):
 def check():
     """Assert the data counts the front page depends on."""
     counts = [
-        ("stories", len(STORIES), 38),
+        ("stories", len(STORIES), 46),
         ("regions", len(REGION_STORIES), 10),
-        ("region stories", sum(len(v) for v in REGION_STORIES.values()), 38),
-        ("fields", len(FIELD_STORIES), 19),
-        ("field stories", sum(len(v) for v in FIELD_STORIES.values()), 38),
+        ("region stories", sum(len(v) for v in REGION_STORIES.values()), 46),
+        ("fields", len(FIELD_STORIES), 21),
+        ("field stories", sum(len(v) for v in FIELD_STORIES.values()), 46),
         ("leads", len(LEADS), 3),
         ("scenes", len(SCENES), 13),
         ("pins", len(PINS), 13),
@@ -350,8 +404,8 @@ def check():
     ]
     for name, got, want in counts:
         assert got == want, (name, got, want)
-    assert [s[0] for s in STORIES] == list(range(1, 39))
-    assert all(3 <= len(v) <= 6 for v in REGION_STORIES.values()), \
+    assert [s[0] for s in STORIES] == list(range(1, 47))
+    assert all(3 <= len(v) <= 9 for v in REGION_STORIES.values()), \
         {r: len(v) for r, v in REGION_STORIES.items()}
     for num, _lines, _deck, _scene, _acc, _why in LEADS:
         assert why_word_count(num) < 8, (num, LEAD_WHY[num])
@@ -363,10 +417,10 @@ def check():
         f for f, nums in FIELD_STORIES.items() for _ in nums)
     seen_regions = [n for col in COLUMNS for region in col
                   for n in REGION_STORIES[region]]
-    assert sorted(seen_regions) == list(range(1, 39))
+    assert sorted(seen_regions) == list(range(1, 47))
 
 
 if __name__ == "__main__":
     check()
-    print("stories.py OK: 38 stories, 10 regions, 19 fields, "
+    print("stories.py OK: 46 stories, 10 regions, 21 fields, "
           "3 leads, 13 scenes, 13 pins, 8 timeline slots")
