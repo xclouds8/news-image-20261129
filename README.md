@@ -10,9 +10,9 @@ world news in one image". [See the bounty page](https://make.fun/bounty/news-ima
 - Account: [@xcloudss](https://make.fun/u/xcloudss)
 - Reward: $100 USDC total, 50 paid places, $20 for 1st place
 - Entries close: 1 Dec 2026, 07:00 WIB (2026-12-01T00:00:00Z)
-- Entry image: `world-news-29-nov-2026-v6.png` (1024×1024 PNG, 210,498 bytes,
-  SHA-256 `b17b3beff4fab3209f7e3f80bcc8f472a92cc88a5d4b1e969eca897a76ba4662`)
-  — v6 broadsheet (30 Nov 2026): 38 stories, 10 regions, 19 fields —
+- Entry image: `world-news-29-nov-2026-v10.png` (1024×1024 PNG, 216,043 bytes,
+  SHA-256 `0d1c4b9658eac7908f997df2a015c375520d70136db465383f15b904b5041fac`)
+  — v10 broadsheet (30 Nov 2026): 38 stories, 10 regions, 19 fields —
   14 lead cards (3 big + 4 + 4 + 3) with a drawn scene band on top of each
   card, a kicker strip in the card accent colour, a region bar with all 10
   region counts, a single-line UTC strip, a pinned world map as the fourth
@@ -23,6 +23,16 @@ world news in one image". [See the bounty page](https://make.fun/bounty/news-ima
   excluded near-miss stories (Palmeiras final, Albanese in Mexico,
   Honduras crash, Marsa Virgo, Asadabad school blast, United Fidelity
   failure, Cloud One hack, Lula re-elected).
+  - v10 change (mock-duel driven — v7 lost 0.30 for cutting cards
+    14→10, v8 tied 0.50 for bigger scenes only, v9 tied 0.50 and
+    dropped to 0.75 vs the rival because its hero ate a quarter of
+    the page): breadth AND hierarchy at once — all 14 pictured cards
+    stay, plus a 44px navy hero strip under the UTC strip (parliament
+    scene + 20pt lead headline "SPAIN'S RIGHT RETURNS — PP 134" +
+    one-line deck with the day's three other top outcomes), funded by
+    reflowing the cards (big 216→204px, small 156→150px) and the ALSO
+    ON rows (13→12px). No story, headline, summary or why-line
+    changes — same verified facts as v6.
   - v6 change (mock-duel driven — v5 beat the rank-1 rival 0.80 but
     Claude still credited the rival for fuller summaries, a tidy CLAIM
     label and slightly larger scenes): big-card summaries lengthen to
@@ -69,9 +79,27 @@ world news in one image". [See the bounty page](https://make.fun/bounty/news-ima
   per-story evidence is in `SOURCES.md`).
 - Generator: `tools/make_image.py` (Pillow, deterministic — two runs
   write identical bytes). Data: `tools/stories.py` + `tools/stories_v5.py`.
-- Entrypoint: `main.py` copies `world-news-29-nov-2026-v6.png` to
+- Entrypoint: `main.py` copies `world-news-29-nov-2026-v10.png` to
   `/output/entry.png` and verifies its SHA-256, size, dimensions and
   colour mode first.
+
+## Verification (v10, 30 Nov 2026)
+
+- Generator run twice writes identical bytes (SHA-256
+  `0d1c4b9658eac7908f997df2a015c375520d70136db465383f15b904b5041fac`,
+  216,043 bytes, 1024×1024).
+- All count asserts pass: 38 stories, 10 regions, 19 fields, 14 cards,
+  24 also-on, 14 pins, 8 timeline slots; also-on list bottom 980 ≤ 980.
+- Statuses: OFFICIAL 4, REPORTED 29, CONFIRMED 4, CLAIMED 1; flagged 1
+  (MSF, story #09).
+- Map pins 14/14 verified by pixel sampling (35–43 red px each);
+  closest pin pair 10.9px (Paris–Bern).
+- Hero strip verified present (28,310 navy px in the band, 4,247 px
+  parliament scene); masthead giant date present (2,235 teal px).
+- Legibility: masthead, giant date, hero strip headline, key-numbers
+  strip, card headlines, map and structure readable at 512px; giant
+  date + hero strip headline + card headlines + structure readable at
+  300px.
 
 ## Verification (v6, 30 Nov 2026)
 
