@@ -162,6 +162,41 @@ def _fy(y0, h, f):
     return y0 + f * h
 
 
+# Short drawing helpers, so the scene painters below state each shape
+# once in normalized (fx, fy) coordinates instead of repeating the
+# _fx/_fy wrapping on every vertex. They compute exactly the same
+# pixel coordinates as the explicit calls did, so a repainted scene
+# is byte-identical to the one the explicit calls drew.
+def poly(d, x0, y0, w, h, pts, fill):
+    """Polygon from normalized (fx, fy) points."""
+    d.polygon([(x0 + px * w, y0 + py * h) for px, py in pts], fill=fill)
+
+
+def rect(d, x0, y0, w, h, box, fill, outline=None, width=1):
+    """Rectangle from a normalized (fx0, fy0, fx1, fy1) box."""
+    d.rectangle([x0 + box[0] * w, y0 + box[1] * h,
+                 x0 + box[2] * w, y0 + box[3] * h],
+                fill=fill, outline=outline, width=width)
+
+
+def ell(d, x0, y0, w, h, cx, cy, r, fill):
+    """Circle from a normalized centre and a pixel radius."""
+    d.ellipse([x0 + cx * w - r, y0 + cy * h - r,
+               x0 + cx * w + r, y0 + cy * h + r], fill=fill)
+
+
+def ellipse(d, x0, y0, w, h, box, fill):
+    """Ellipse from a normalized (fx0, fy0, fx1, fy1) box."""
+    d.ellipse([x0 + box[0] * w, y0 + box[1] * h,
+               x0 + box[2] * w, y0 + box[3] * h], fill=fill)
+
+
+def seg(d, x0, y0, w, h, pts, fill, width=1):
+    """Polyline from normalized (fx, fy) points."""
+    d.line([(x0 + px * w, y0 + py * h) for px, py in pts], fill=fill,
+           width=width)
+
+
 def paint_missile(d, x0, y0, w, h):
     """A cruise missile in flight (Houthi claim on Riyadh)."""
     for sx, sy in ((0.12, 0.18), (0.30, 0.10), (0.55, 0.22),
@@ -227,32 +262,23 @@ def paint_city(d, x0, y0, w, h):
 def paint_ballot(d, x0, y0, w, h):
     """A ballot paper going into the box (Victoria election)."""
     # paper
-    d.rectangle([_fx(x0, w, 0.42), _fy(y0, h, 0.12),
-                 _fx(x0, w, 0.58), _fy(y0, h, 0.58)], fill=WHITE)
-    d.line([(_fx(x0, w, 0.45), _fy(y0, h, 0.30)),
-            (_fx(x0, w, 0.48), _fy(y0, h, 0.36)),
-            (_fx(x0, w, 0.55), _fy(y0, h, 0.22))],
-           fill=(30, 110, 60), width=2)
+    rect(d, x0, y0, w, h, (0.42, 0.12, 0.58, 0.58), WHITE)
+    seg(d, x0, y0, w, h, [(0.45, 0.30), (0.48, 0.36), (0.55, 0.22)],
+        (30, 110, 60), 2)
     # box
-    d.rectangle([_fx(x0, w, 0.28), _fy(y0, h, 0.55),
-                 _fx(x0, w, 0.72), _fy(y0, h, 0.92)],
-                fill=(245, 240, 225), outline=INK, width=1)
-    d.rectangle([_fx(x0, w, 0.40), _fy(y0, h, 0.55),
-                 _fx(x0, w, 0.60), _fy(y0, h, 0.60)], fill=INK)
+    rect(d, x0, y0, w, h, (0.28, 0.55, 0.72, 0.92), (245, 240, 225),
+         INK, 1)
+    rect(d, x0, y0, w, h, (0.40, 0.55, 0.60, 0.60), INK)
     # a second ballot already in, and a pencil
-    d.rectangle([_fx(x0, w, 0.10), _fy(y0, h, 0.70),
-                 _fx(x0, w, 0.20), _fy(y0, h, 0.92)], fill=(220, 210, 180))
-    d.line([(_fx(x0, w, 0.80), _fy(y0, h, 0.75)),
-            (_fx(x0, w, 0.92), _fy(y0, h, 0.55))], fill=GOLD, width=3)
+    rect(d, x0, y0, w, h, (0.10, 0.70, 0.20, 0.92), (220, 210, 180))
+    seg(d, x0, y0, w, h, [(0.80, 0.75), (0.92, 0.55)], GOLD, 3)
 
 
 def paint_fire(d, x0, y0, w, h):
     """Flames and smoke (Myanmar strikes)."""
     for cx, cy, r in ((0.25, 0.18, 5), (0.45, 0.10, 6), (0.65, 0.16, 5),
                       (0.80, 0.08, 4)):
-        d.ellipse([_fx(x0, w, cx) - r, _fy(y0, h, cy) - r,
-                   _fx(x0, w, cx) + r, _fy(y0, h, cy) + r],
-                  fill=(90, 85, 80))
+        ell(d, x0, y0, w, h, cx, cy, r, (90, 85, 80))
     flames = [
         ((0.10, 0.95), (0.18, 0.55), (0.26, 0.75), (0.32, 0.45),
          (0.40, 0.95), (255, 110, 30)),
@@ -262,14 +288,9 @@ def paint_fire(d, x0, y0, w, h):
          (0.84, 0.95), (255, 200, 60)),
     ]
     for p1, p2, p3, p4, p5, col in flames:
-        d.polygon([(_fx(x0, w, p1[0]), _fy(y0, h, p1[1])),
-                   (_fx(x0, w, p2[0]), _fy(y0, h, p2[1])),
-                   (_fx(x0, w, p3[0]), _fy(y0, h, p3[1])),
-                   (_fx(x0, w, p4[0]), _fy(y0, h, p4[1])),
-                   (_fx(x0, w, p5[0]), _fy(y0, h, p5[1]))], fill=col)
+        poly(d, x0, y0, w, h, [p1, p2, p3, p4, p5], col)
     for ex, ey in ((0.20, 0.30), (0.50, 0.25), (0.75, 0.35), (0.90, 0.25)):
-        d.ellipse([_fx(x0, w, ex) - 1, _fy(y0, h, ey) - 1,
-                   _fx(x0, w, ex) + 1, _fy(y0, h, ey) + 1], fill=GOLD)
+        ell(d, x0, y0, w, h, ex, ey, 1, GOLD)
 
 
 def paint_cargo(d, x0, y0, w, h):
@@ -312,18 +333,14 @@ def paint_waves(d, x0, y0, w, h):
     # rain
     for rx, ry in ((0.15, 0.10), (0.35, 0.05), (0.55, 0.12), (0.75, 0.06),
                    (0.90, 0.14)):
-        d.line([(_fx(x0, w, rx), _fy(y0, h, ry)),
-                (_fx(x0, w, rx - 0.03), _fy(y0, h, ry + 0.12))],
-               fill=(200, 225, 245), width=1)
+        seg(d, x0, y0, w, h, [(rx, ry), (rx - 0.03, ry + 0.12)],
+            (200, 225, 245), 1)
     # house roof poking out
-    d.polygon([(_fx(x0, w, 0.08), _fy(y0, h, 0.62)),
-               (_fx(x0, w, 0.22), _fy(y0, h, 0.42)),
-               (_fx(x0, w, 0.36), _fy(y0, h, 0.62))], fill=(60, 35, 25))
+    poly(d, x0, y0, w, h, [(0.08, 0.62), (0.22, 0.42), (0.36, 0.62)],
+         (60, 35, 25))
     # half-submerged tree
-    d.rectangle([_fx(x0, w, 0.76), _fy(y0, h, 0.50),
-                 _fx(x0, w, 0.79), _fy(y0, h, 0.68)], fill=(90, 60, 30))
-    d.ellipse([_fx(x0, w, 0.68), _fy(y0, h, 0.30),
-               _fx(x0, w, 0.87), _fy(y0, h, 0.55)], fill=(30, 110, 60))
+    rect(d, x0, y0, w, h, (0.76, 0.50, 0.79, 0.68), (90, 60, 30))
+    ellipse(d, x0, y0, w, h, (0.68, 0.30, 0.87, 0.55), (30, 110, 60))
     # waves
     for wy, col in ((0.62, (180, 220, 240)), (0.74, (140, 200, 230)),
                     (0.86, (220, 240, 250))):
@@ -331,54 +348,47 @@ def paint_waves(d, x0, y0, w, h):
         for i in range(21):
             fx = i / 20.0
             fy = wy + 0.03 * (1 if i % 2 == 0 else -1)
-            pts.append((_fx(x0, w, fx), _fy(y0, h, fy)))
+            pts.append((x0 + fx * w, y0 + fy * h))
         d.line(pts, fill=col, width=3)
 
 
 def paint_debris(d, x0, y0, w, h):
     """Rubble and dust after the blast (Afghanistan school)."""
     for cx, cy, r in ((0.30, 0.15, 6), (0.55, 0.08, 7), (0.75, 0.18, 5)):
-        d.ellipse([_fx(x0, w, cx) - r, _fy(y0, h, cy) - r,
-                   _fx(x0, w, cx) + r, _fy(y0, h, cy) + r],
-                  fill=(200, 190, 165))
+        ell(d, x0, y0, w, h, cx, cy, r, (200, 190, 165))
     # tilted wall
-    d.polygon([(_fx(x0, w, 0.10), _fy(y0, h, 0.55)),
-               (_fx(x0, w, 0.18), _fy(y0, h, 0.30)),
-               (_fx(x0, w, 0.26), _fy(y0, h, 0.34)),
-               (_fx(x0, w, 0.20), _fy(y0, h, 0.60))], fill=(120, 115, 105))
+    poly(d, x0, y0, w, h, [(0.10, 0.55), (0.18, 0.30), (0.26, 0.34),
+                            (0.20, 0.60)], (120, 115, 105))
     # broken slabs
     slabs = [((0.30, 0.95), (0.34, 0.70), (0.52, 0.78), (0.48, 0.95)),
              ((0.50, 0.95), (0.58, 0.72), (0.74, 0.80), (0.70, 0.95)),
              ((0.72, 0.95), (0.78, 0.78), (0.92, 0.85), (0.90, 0.95))]
-    for poly in slabs:
-        d.polygon([(_fx(x0, w, px), _fy(y0, h, py)) for px, py in poly],
-                  fill=(70, 65, 58))
+    for slab in slabs:
+        poly(d, x0, y0, w, h, list(slab), (70, 65, 58))
     # flying fragments
     for fx, fy in ((0.40, 0.45), (0.62, 0.55), (0.85, 0.60), (0.55, 0.40)):
-        d.ellipse([_fx(x0, w, fx) - 1, _fy(y0, h, fy) - 1,
-                   _fx(x0, w, fx) + 1, _fy(y0, h, fy) + 1], fill=(40, 38, 34))
+        ell(d, x0, y0, w, h, fx, fy, 1, (40, 38, 34))
 
 
 def paint_drones(d, x0, y0, w, h):
     """A drone swarm in the sky (Russia downs 1,246 drones)."""
     for sx, sy in ((0.10, 0.12), (0.30, 0.08), (0.60, 0.15), (0.85, 0.10)):
-        d.ellipse([_fx(x0, w, sx) - 1, _fy(y0, h, sy) - 1,
-                   _fx(x0, w, sx) + 1, _fy(y0, h, sy) + 1], fill=WHITE)
+        ell(d, x0, y0, w, h, sx, sy, 1, WHITE)
     # dotted flight paths
     for py in (0.30, 0.62):
         for i in range(9):
             fx = 0.08 + i * 0.10
-            d.ellipse([_fx(x0, w, fx) - 1, _fy(y0, h, py) - 1,
-                       _fx(x0, w, fx) + 1, _fy(y0, h, py) + 1],
-                      fill=(160, 170, 185))
+            ell(d, x0, y0, w, h, fx, py, 1, (160, 170, 185))
     for cx, cy, s in ((0.25, 0.32, 1.0), (0.55, 0.60, 0.85),
                       (0.80, 0.28, 0.7)):
-        bx, by = _fx(x0, w, cx), _fy(y0, h, cy)
+        bx, by = x0 + cx * w, y0 + cy * h
         arm = 7 * s
-        d.line([(bx - arm, by - 3 * s), (bx + arm, by + 3 * s)],
-               fill=(200, 200, 200), width=1)
-        d.line([(bx - arm, by + 3 * s), (bx + arm, by - 3 * s)],
-               fill=(200, 200, 200), width=1)
+        seg(d, x0, y0, w, h, [(cx - arm / w, cy - 3 * s / h),
+                              (cx + arm / w, cy + 3 * s / h)],
+            (200, 200, 200), 1)
+        seg(d, x0, y0, w, h, [(cx - arm / w, cy + 3 * s / h),
+                              (cx + arm / w, cy - 3 * s / h)],
+            (200, 200, 200), 1)
         d.ellipse([bx - arm - 3, by - 5 * s, bx - arm + 3, by - 1 * s],
                   outline=(220, 220, 220), width=1)
         d.ellipse([bx + arm - 3, by + 1 * s, bx + arm + 3, by + 5 * s],
