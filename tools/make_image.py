@@ -387,36 +387,6 @@ def paint_drones(d, x0, y0, w, h):
                     fill=(20, 20, 25))
 
 
-def paint_balloon(d, x0, y0, w, h):
-    """A parade balloon over the rooftops (Macy's 100th)."""
-    # rooftops
-    for rx0, ry0, rx1 in ((0.02, 0.88, 0.20), (0.22, 0.82, 0.42),
-                          (0.62, 0.86, 0.80), (0.82, 0.80, 0.98)):
-        d.rectangle([_fx(x0, w, rx0), _fy(y0, h, ry0),
-                     _fx(x0, w, rx1), y0 + h], fill=(40, 30, 25))
-    # balloon envelope
-    d.ellipse([_fx(x0, w, 0.28), _fy(y0, h, 0.04),
-               _fx(x0, w, 0.72), _fy(y0, h, 0.68)], fill=(250, 245, 230))
-    d.ellipse([_fx(x0, w, 0.34), _fy(y0, h, 0.10),
-               _fx(x0, w, 0.48), _fy(y0, h, 0.30)],
-              fill=(255, 255, 255))
-    # face
-    for ex in (0.42, 0.58):
-        d.ellipse([_fx(x0, w, ex) - 2, _fy(y0, h, 0.30) - 3,
-                   _fx(x0, w, ex) + 2, _fy(y0, h, 0.30) + 3], fill=INK)
-    d.arc([_fx(x0, w, 0.42), _fy(y0, h, 0.38),
-           _fx(x0, w, 0.58), _fy(y0, h, 0.52)], start=20, end=160,
-          fill=INK, width=2)
-    # strings to the handlers below
-    for sx in (0.40, 0.50, 0.60):
-        d.line([(_fx(x0, w, sx), _fy(y0, h, 0.68)),
-                (_fx(x0, w, sx - 0.05), _fy(y0, h, 0.86))],
-               fill=WHITE, width=1)
-    for hx in (0.35, 0.45, 0.55):
-        d.ellipse([_fx(x0, w, hx) - 2, _fy(y0, h, 0.86) - 2,
-                   _fx(x0, w, hx) + 2, _fy(y0, h, 0.86) + 2], fill=INK)
-
-
 def paint_taipei(d, x0, y0, w, h):
     """Taipei 101 tower behind a ballot box that says VOTE (v9: the
     rank-1 entry's Taipei illustration reads at once — a ballot box
@@ -452,51 +422,6 @@ def paint_taipei(d, x0, y0, w, h):
     vw = text_w(d, vote, get_font("sans_b", 10))
     d.text((_fx(x0, w, 0.29) - vw / 2, _fy(y0, h, 0.70)), vote,
            font=get_font("sans_b", 10), fill=INK)
-
-
-def paint_school(d, x0, y0, w, h):
-    """A school building with an ambulance in front (v9: the rank-1
-    entry's Kunar illustration reads at once — school + ambulance —
-    where the old rubble-only thumb was abstract)."""
-    # dust
-    for cx, cy, r in ((0.30, 0.12, 5), (0.55, 0.07, 6), (0.80, 0.14, 4)):
-        d.ellipse([_fx(x0, w, cx) - r, _fy(y0, h, cy) - r,
-                   _fx(x0, w, cx) + r, _fy(y0, h, cy) + r],
-                  fill=(200, 190, 165))
-    # roof
-    d.polygon([(_fx(x0, w, 0.02), _fy(y0, h, 0.45)),
-               (_fx(x0, w, 0.33), _fy(y0, h, 0.26)),
-               (_fx(x0, w, 0.64), _fy(y0, h, 0.45))], fill=(120, 50, 40))
-    # walls
-    d.rectangle([_fx(x0, w, 0.06), _fy(y0, h, 0.45),
-                 _fx(x0, w, 0.60), _fy(y0, h, 0.88)],
-                fill=(245, 240, 225), outline=INK, width=1)
-    # windows + door
-    for wx0 in (0.12, 0.44):
-        d.rectangle([_fx(x0, w, wx0), _fy(y0, h, 0.55),
-                     _fx(x0, w, wx0 + 0.08), _fy(y0, h, 0.65)],
-                    fill=(170, 210, 235), outline=INK, width=1)
-    d.rectangle([_fx(x0, w, 0.28), _fy(y0, h, 0.68),
-                 _fx(x0, w, 0.38), _fy(y0, h, 0.88)], fill=(60, 45, 35))
-    # ambulance in front, right
-    d.rectangle([_fx(x0, w, 0.52), _fy(y0, h, 0.62),
-                 _fx(x0, w, 0.96), _fy(y0, h, 0.86)],
-                fill=WHITE, outline=INK, width=1)
-    d.rectangle([_fx(x0, w, 0.82), _fy(y0, h, 0.66),
-                 _fx(x0, w, 0.93), _fy(y0, h, 0.74)],
-                fill=(170, 210, 235), outline=INK, width=1)
-    d.rectangle([_fx(x0, w, 0.52), _fy(y0, h, 0.80),
-                 _fx(x0, w, 0.96), _fy(y0, h, 0.84)], fill=(180, 40, 40))
-    # red cross on the body
-    d.rectangle([_fx(x0, w, 0.62), _fy(y0, h, 0.67),
-                 _fx(x0, w, 0.66), _fy(y0, h, 0.77)], fill=(180, 40, 40))
-    d.rectangle([_fx(x0, w, 0.59), _fy(y0, h, 0.70),
-                 _fx(x0, w, 0.69), _fy(y0, h, 0.74)], fill=(180, 40, 40))
-    # wheels
-    for wx in (0.62, 0.88):
-        d.ellipse([_fx(x0, w, wx) - 4, _fy(y0, h, 0.86) - 4,
-                   _fx(x0, w, wx) + 4, _fy(y0, h, 0.86) + 4],
-                  fill=(25, 25, 30))
 
 
 def paint_parade(d, x0, y0, w, h):
@@ -548,113 +473,6 @@ def paint_parade(d, x0, y0, w, h):
                      _fx(x0, w, cxx) + 2, _fy(y0, h, cyy) + 2], fill=col)
 
 
-def paint_trophy(d, x0, y0, w, h):
-    """A gold cup (Palmeiras win the Libertadores)."""
-    # confetti
-    for cx, cy, col in ((0.12, 0.20, GOLD), (0.20, 0.12, WHITE),
-                        (0.85, 0.18, GOLD), (0.90, 0.35, WHITE),
-                        (0.08, 0.45, WHITE), (0.92, 0.55, GOLD)):
-        d.rectangle([_fx(x0, w, cx), _fy(y0, h, cy),
-                     _fx(x0, w, cx) + 2, _fy(y0, h, cy) + 2], fill=col)
-    # handles: polylines that start and end on the bowl's edge, so the
-    # cup reads as one piece (arcs leave a visible gap at the bowl).
-    d.line([(_fx(x0, w, 0.34), _fy(y0, h, 0.18)),
-            (_fx(x0, w, 0.24), _fy(y0, h, 0.20)),
-            (_fx(x0, w, 0.19), _fy(y0, h, 0.28)),
-            (_fx(x0, w, 0.22), _fy(y0, h, 0.38)),
-            (_fx(x0, w, 0.37), _fy(y0, h, 0.42))],
-           fill=GOLD, width=3, joint="curve")
-    d.line([(_fx(x0, w, 0.66), _fy(y0, h, 0.18)),
-            (_fx(x0, w, 0.76), _fy(y0, h, 0.20)),
-            (_fx(x0, w, 0.81), _fy(y0, h, 0.28)),
-            (_fx(x0, w, 0.78), _fy(y0, h, 0.38)),
-            (_fx(x0, w, 0.63), _fy(y0, h, 0.42))],
-           fill=GOLD, width=3, joint="curve")
-    # bowl
-    d.polygon([(_fx(x0, w, 0.32), _fy(y0, h, 0.12)),
-               (_fx(x0, w, 0.68), _fy(y0, h, 0.12)),
-               (_fx(x0, w, 0.62), _fy(y0, h, 0.45)),
-               (_fx(x0, w, 0.38), _fy(y0, h, 0.45))], fill=GOLD)
-    d.rectangle([_fx(x0, w, 0.32), _fy(y0, h, 0.12),
-                 _fx(x0, w, 0.68), _fy(y0, h, 0.18)], fill=(255, 220, 110))
-    # star on the bowl
-    sx, sy = _fx(x0, w, 0.50), _fy(y0, h, 0.30)
-    d.polygon([(sx, sy - 4), (sx + 1, sy - 1), (sx + 4, sy - 1),
-               (sx + 2, sy + 1), (sx + 3, sy + 4), (sx, sy + 2),
-               (sx - 3, sy + 4), (sx - 2, sy + 1), (sx - 4, sy - 1),
-               (sx - 1, sy - 1)], fill=WHITE)
-    # stem + base
-    d.rectangle([_fx(x0, w, 0.47), _fy(y0, h, 0.45),
-                 _fx(x0, w, 0.53), _fy(y0, h, 0.68)], fill=GOLD)
-    d.rectangle([_fx(x0, w, 0.36), _fy(y0, h, 0.68),
-                 _fx(x0, w, 0.64), _fy(y0, h, 0.78)], fill=(40, 30, 20))
-    d.rectangle([_fx(x0, w, 0.32), _fy(y0, h, 0.78),
-                 _fx(x0, w, 0.68), _fy(y0, h, 0.86)], fill=(60, 45, 25))
-
-
-def paint_car(d, x0, y0, w, h):
-    """An F1 car at speed (Russell takes Qatar pole)."""
-    # speed lines
-    for ly in (0.30, 0.45, 0.60):
-        d.line([(_fx(x0, w, 0.04), _fy(y0, h, ly)),
-                (_fx(x0, w, 0.28), _fy(y0, h, ly))], fill=WHITE, width=1)
-    # rear wing
-    d.rectangle([_fx(x0, w, 0.14), _fy(y0, h, 0.22),
-                 _fx(x0, w, 0.17), _fy(y0, h, 0.55)], fill=(20, 20, 25))
-    d.rectangle([_fx(x0, w, 0.10), _fy(y0, h, 0.20),
-                 _fx(x0, w, 0.21), _fy(y0, h, 0.26)], fill=(20, 20, 25))
-    # body
-    d.polygon([(_fx(x0, w, 0.16), _fy(y0, h, 0.55)),
-               (_fx(x0, w, 0.30), _fy(y0, h, 0.45)),
-               (_fx(x0, w, 0.62), _fy(y0, h, 0.42)),
-               (_fx(x0, w, 0.88), _fy(y0, h, 0.50)),
-               (_fx(x0, w, 0.92), _fy(y0, h, 0.58)),
-               (_fx(x0, w, 0.16), _fy(y0, h, 0.62))], fill=(200, 30, 30))
-    # cockpit + driver helmet
-    d.ellipse([_fx(x0, w, 0.48), _fy(y0, h, 0.36),
-               _fx(x0, w, 0.56), _fy(y0, h, 0.46)], fill=WHITE)
-    d.rectangle([_fx(x0, w, 0.42), _fy(y0, h, 0.44),
-                 _fx(x0, w, 0.60), _fy(y0, h, 0.50)], fill=(20, 20, 25))
-    # front wing
-    d.rectangle([_fx(x0, w, 0.86), _fy(y0, h, 0.56),
-                 _fx(x0, w, 0.96), _fy(y0, h, 0.62)], fill=(20, 20, 25))
-    # wheels
-    for wx in (0.30, 0.72):
-        cx, cy = _fx(x0, w, wx), _fy(y0, h, 0.66)
-        r = 0.11 * h
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(15, 15, 18))
-        d.ellipse([cx - r * 0.45, cy - r * 0.45,
-                   cx + r * 0.45, cy + r * 0.45], fill=(200, 200, 200))
-
-
-def paint_pitch(d, x0, y0, w, h):
-    """A football pitch from above (Alaves stun Real Madrid)."""
-    # markings
-    d.rectangle([_fx(x0, w, 0.06), _fy(y0, h, 0.10),
-                 _fx(x0, w, 0.94), _fy(y0, h, 0.90)], outline=WHITE,
-                width=1)
-    d.line([(_fx(x0, w, 0.50), _fy(y0, h, 0.10)),
-            (_fx(x0, w, 0.50), _fy(y0, h, 0.90))], fill=WHITE, width=1)
-    d.ellipse([_fx(x0, w, 0.42), _fy(y0, h, 0.30),
-               _fx(x0, w, 0.58), _fy(y0, h, 0.70)], outline=WHITE, width=1)
-    d.rectangle([_fx(x0, w, 0.06), _fy(y0, h, 0.30),
-                 _fx(x0, w, 0.20), _fy(y0, h, 0.70)], outline=WHITE,
-                width=1)
-    d.rectangle([_fx(x0, w, 0.80), _fy(y0, h, 0.30),
-                 _fx(x0, w, 0.94), _fy(y0, h, 0.70)], outline=WHITE,
-                width=1)
-    # ball
-    bx, by = _fx(x0, w, 0.68), _fy(y0, h, 0.62)
-    r = 0.09 * h
-    d.ellipse([bx - r, by - r, bx + r, by + r], fill=WHITE, outline=INK,
-              width=1)
-    d.ellipse([bx - r * 0.3, by - r * 0.3, bx + r * 0.3, by + r * 0.3],
-              fill=INK)
-    for px, py in ((-0.6, -0.5), (0.6, -0.5), (-0.6, 0.5), (0.6, 0.5)):
-        d.ellipse([bx + px * r - 1, by + py * r - 1,
-                   bx + px * r + 1, by + py * r + 1], fill=INK)
-
-
 def paint_rocket(d, x0, y0, w, h):
     """A Falcon 9 on the pad (NG-25 rolls out for the ISS)."""
     for sx, sy in ((0.10, 0.10), (0.25, 0.20), (0.85, 0.08), (0.92, 0.28),
@@ -694,71 +512,6 @@ def paint_rocket(d, x0, y0, w, h):
                (_fx(x0, w, 0.58), _fy(y0, h, 0.78))], fill=(25, 25, 30))
 
 
-def paint_volcano(d, x0, y0, w, h):
-    """A smoking volcano cone (Kamchatka M6.7 quake)."""
-    # smoke plume drifting right from the summit
-    for cx, cy, r in ((0.50, 0.12, 4), (0.58, 0.09, 5), (0.67, 0.12, 4),
-                      (0.74, 0.16, 3)):
-        d.ellipse([_fx(x0, w, cx) - r, _fy(y0, h, cy) - r,
-                   _fx(x0, w, cx) + r, _fy(y0, h, cy) + r],
-                  fill=(200, 200, 200))
-    # cone
-    d.polygon([(_fx(x0, w, 0.50), _fy(y0, h, 0.18)),
-               (_fx(x0, w, 0.14), _fy(y0, h, 0.92)),
-               (_fx(x0, w, 0.86), _fy(y0, h, 0.92))], fill=(41, 37, 36))
-    # snowcap
-    d.polygon([(_fx(x0, w, 0.50), _fy(y0, h, 0.18)),
-               (_fx(x0, w, 0.40), _fy(y0, h, 0.38)),
-               (_fx(x0, w, 0.46), _fy(y0, h, 0.34)),
-               (_fx(x0, w, 0.50), _fy(y0, h, 0.40)),
-               (_fx(x0, w, 0.54), _fy(y0, h, 0.34)),
-               (_fx(x0, w, 0.60), _fy(y0, h, 0.38))], fill=WHITE)
-    # lava trickle down the slope
-    d.line([(_fx(x0, w, 0.50), _fy(y0, h, 0.38)),
-            (_fx(x0, w, 0.47), _fy(y0, h, 0.62)),
-            (_fx(x0, w, 0.50), _fy(y0, h, 0.78))], fill=(255, 140, 40),
-           width=2)
-    # ground line
-    d.rectangle([_fx(x0, w, 0.06), _fy(y0, h, 0.90),
-                 _fx(x0, w, 0.94), _fy(y0, h, 0.94)], fill=(20, 20, 20))
-
-
-def paint_radar(d, x0, y0, w, h):
-    """A radar dish with a sweep (Saab Giraffe 1X order)."""
-    # sweep arc
-    d.arc([_fx(x0, w, 0.55), _fy(y0, h, 0.05),
-           _fx(x0, w, 0.98), _fy(y0, h, 0.55)], start=270, end=360,
-          fill=GOLD, width=2)
-    for bx, by in ((0.72, 0.22), (0.84, 0.34), (0.62, 0.38)):
-        d.ellipse([_fx(x0, w, bx) - 2, _fy(y0, h, by) - 2,
-                   _fx(x0, w, bx) + 2, _fy(y0, h, by) + 2], fill=GOLD)
-    # dish: two arcs forming a bowl on a stand
-    d.arc([_fx(x0, w, 0.18), _fy(y0, h, 0.30),
-           _fx(x0, w, 0.62), _fy(y0, h, 0.85)], start=0, end=180,
-          fill=WHITE, width=3)
-    d.line([(_fx(x0, w, 0.40), _fy(y0, h, 0.58)),
-            (_fx(x0, w, 0.40), _fy(y0, h, 0.90))], fill=WHITE, width=3)
-    d.rectangle([_fx(x0, w, 0.30), _fy(y0, h, 0.88),
-                 _fx(x0, w, 0.50), _fy(y0, h, 0.94)], fill=WHITE)
-
-
-def paint_server(d, x0, y0, w, h):
-    """Server racks with status lights (Donghae AI data centre)."""
-    for rx in (0.12, 0.40, 0.68):
-        d.rectangle([_fx(x0, w, rx), _fy(y0, h, 0.12),
-                     _fx(x0, w, rx + 0.20), _fy(y0, h, 0.90)],
-                    fill=(20, 20, 25))
-        for ry, col in ((0.20, (60, 220, 90)), (0.36, GOLD),
-                        (0.52, (60, 220, 90)), (0.68, (220, 60, 60)),
-                        (0.82, GOLD)):
-            d.rectangle([_fx(x0, w, rx + 0.03), _fy(y0, h, ry),
-                         _fx(x0, w, rx + 0.08), _fy(y0, h, ry + 0.05)],
-                        fill=col)
-            d.rectangle([_fx(x0, w, rx + 0.11), _fy(y0, h, ry + 0.01),
-                         _fx(x0, w, rx + 0.17), _fy(y0, h, ry + 0.04)],
-                        fill=(90, 90, 100))
-
-
 SCENE_PAINTERS = {
     "missile": paint_missile,
     "city": paint_city,
@@ -768,16 +521,8 @@ SCENE_PAINTERS = {
     "waves": paint_waves,
     "debris": paint_debris,
     "sat": paint_drones,
-    "balloon": paint_balloon,
-    "trophy": paint_trophy,
-    "car": paint_car,
-    "pitch": paint_pitch,
     "rocket": paint_rocket,
-    "volcano": paint_volcano,
-    "radar": paint_radar,
-    "server": paint_server,
     "taipei": paint_taipei,
-    "school": paint_school,
     "parade": paint_parade,
 }
 
